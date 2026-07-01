@@ -2,11 +2,12 @@
 
 ## Sprint 1 — Foundation
 
-- [x] Dashboard
+- [x] Dashboard UI
 - [x] Tool Registry
-- [x] QR Code Generator (completed + UI upgraded)
-- [ ] Tool Layout system (NEXT)
-- [ ] Unix Time Converter
+- [x] QR Code Generator (complete)
+- [x] Tool Layout system
+- [ ] Unix Time Converter (NEXT)
+- [ ] Dashboard search/filter (future)
 
 ---
 

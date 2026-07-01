@@ -4,6 +4,8 @@ import { useState } from "react";
 import QRCode from "qrcode";
 import { z } from "zod";
 
+import ToolLayout from "@/features/tools/ToolLayout";
+
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -58,70 +60,62 @@ export default function QRCodeToolPage() {
 	}
 
 	return (
-		<main className="min-h-screen bg-zinc-950 text-white">
-			<div className="mx-auto max-w-3xl px-6 py-16">
+		<ToolLayout
+			title="QR Code Generator"
+			description="Generate QR codes instantly from text or URLs."
+		>
 
-				{/* Header */}
-				<div className="mb-10">
-					<h1 className="text-3xl font-semibold">
-						QR Code Generator
-					</h1>
-					<p className="mt-2 text-sm text-zinc-400">
-						Generate QR codes instantly from text or URLs.
-					</p>
-				</div>
+			{/* Input Card */}
+			<Card className="p-5 bg-zinc-900/40 border-zinc-800">
+				<div className="space-y-4">
 
-				{/* Input Card */}
-				<Card className="p-5 bg-zinc-900/40 border-zinc-800">
-					<div className="space-y-4">
+					<Textarea
+						value={input}
+						onChange={(e) => setInput(e.target.value)}
+						placeholder="Enter text or URL..."
+						className="min-h-[120px] bg-zinc-900 border-zinc-800"
+					/>
 
-						<Textarea
-							value={input}
-							onChange={(e) => setInput(e.target.value)}
-							placeholder="Enter text or URL..."
-							className="min-h-[120px] bg-zinc-900 border-zinc-800 text-white"
-						/>
+					{error && (
+						<p className="text-sm text-red-400">
+							{error}
+						</p>
+					)}
 
-						{error && (
-							<p className="text-sm text-red-400">
-								{error}
-							</p>
-						)}
+					<div className="flex gap-2">
+						<Button onClick={generateQR} disabled={loading}>
+							{loading ? "Generating..." : "Generate"}
+						</Button>
 
-						<div className="flex gap-2">
-							<Button onClick={generateQR} disabled={loading}>
-								{loading ? "Generating..." : "Generate"}
-							</Button>
-
-							<Button
-								variant="secondary"
-								onClick={clearAll}
-								disabled={loading}
-							>
-								Clear
-							</Button>
-						</div>
-
+						<Button
+							variant="secondary"
+							onClick={clearAll}
+							disabled={loading}
+						>
+							Clear
+						</Button>
 					</div>
+
+				</div>
+			</Card>
+
+			{/* Output */}
+			{qr && (
+				<Card className="mt-8 p-8 bg-zinc-900/40 border-zinc-800 flex flex-col items-center gap-6">
+
+					<div className="rounded-xl bg-white p-4">
+						<img src={qr} alt="QR Code" className="h-64 w-64" />
+					</div>
+
+					<div className="flex gap-2">
+						<Button onClick={download}>
+							Download PNG
+						</Button>
+					</div>
+
 				</Card>
+			)}
 
-				{/* Output */}
-				{qr && (
-					<Card className="mt-8 p-8 bg-zinc-900/40 border-zinc-800 flex flex-col items-center gap-6">
-
-						<div className="rounded-xl bg-white p-4">
-							<img src={qr} alt="QR Code" className="h-64 w-64" />
-						</div>
-
-						<div className="flex gap-2">
-							<Button onClick={download}>
-								Download PNG
-							</Button>
-						</div>
-
-					</Card>
-				)}
-			</div>
-		</main>
+		</ToolLayout>
 	);
 }
