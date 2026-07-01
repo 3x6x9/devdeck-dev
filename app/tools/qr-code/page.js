@@ -63,6 +63,7 @@ export default function QRCodeToolPage() {
 		<ToolLayout
 			title="QR Code Generator"
 			description="Generate QR codes instantly from text or URLs."
+			category="Encoding"
 		>
 
 			{/* Input Card */}

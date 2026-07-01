@@ -1,14 +1,35 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+
 export default function ToolLayout({
 									   title,
 									   description,
+									   category,
 									   children,
 								   }) {
 	return (
 		<main className="min-h-screen bg-zinc-950 text-white">
 			<div className="mx-auto max-w-3xl px-6 py-16">
 
+				{/* Back navigation */}
+				<div className="mb-8">
+					<Link
+						href="/"
+						className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition"
+					>
+						<ArrowLeft className="h-4 w-4" />
+						Back to dashboard
+					</Link>
+				</div>
+
 				{/* Header */}
 				<header className="mb-10">
+					{category && (
+						<p className="mb-2 text-xs uppercase tracking-widest text-zinc-500">
+							{category}
+						</p>
+					)}
+
 					<h1 className="text-3xl font-semibold">
 						{title}
 					</h1>

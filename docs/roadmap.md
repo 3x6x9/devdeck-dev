@@ -1,13 +1,14 @@
 # DevDeck Roadmap
 
-## Sprint 1 — Foundation
+## Sprint 1 — Foundation + Platform Base
 
-- [x] Dashboard UI
+- [x] Dashboard v1
 - [x] Tool Registry
-- [x] QR Code Generator (complete)
-- [x] Tool Layout system
-- [ ] Unix Time Converter (NEXT)
-- [ ] Dashboard search/filter (future)
+- [x] QR Code Generator
+- [x] Unix Time Converter
+- [x] ToolLayout system
+- [ ] Theme System (Dark / Light) ← NEXT
+- [ ] Dashboard v2 (categories + polish)
 
 ---
 

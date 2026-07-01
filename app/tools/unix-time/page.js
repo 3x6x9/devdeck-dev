@@ -66,6 +66,7 @@ export default function UnixTimeToolPage() {
 		<ToolLayout
 			title="Unix Time Converter"
 			description="Convert Unix timestamps into readable dates."
+			category="Time"
 		>
 
 			{/* Input */}
