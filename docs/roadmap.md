@@ -2,13 +2,11 @@
 
 ## Sprint 1 — Foundation
 
-- [x] Create Next.js project
-- [x] Configure Tailwind CSS
-- [x] Configure shadcn/ui
-- [x] Define architecture
-- [x] Create Tool Registry
-- [x] Build Dashboard UI
-- [ ] QR Code Generator (NEXT)
+- [x] Dashboard
+- [x] Tool Registry
+- [x] QR Code Generator (completed + UI upgraded)
+- [ ] Tool Layout system (NEXT)
+- [ ] Unix Time Converter
 
 ---
 

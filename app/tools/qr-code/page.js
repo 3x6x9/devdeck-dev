@@ -4,6 +4,10 @@ import { useState } from "react";
 import QRCode from "qrcode";
 import { z } from "zod";
 
+import { Card } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+
 const schema = z.string().min(1).max(1000);
 
 export default function QRCodeToolPage() {
@@ -18,7 +22,7 @@ export default function QRCodeToolPage() {
 		const result = schema.safeParse(input);
 
 		if (!result.success) {
-			setError("Input must be between 1 and 1000 characters.");
+			setError("Please enter between 1 and 1000 characters.");
 			return;
 		}
 
@@ -26,12 +30,12 @@ export default function QRCodeToolPage() {
 			setLoading(true);
 
 			const dataUrl = await QRCode.toDataURL(result.data, {
-				width: 300,
+				width: 320,
 				margin: 2,
 			});
 
 			setQr(dataUrl);
-		} catch (err) {
+		} catch {
 			setError("Failed to generate QR code.");
 		} finally {
 			setLoading(false);
@@ -47,9 +51,15 @@ export default function QRCodeToolPage() {
 		a.click();
 	}
 
+	function clearAll() {
+		setInput("");
+		setQr(null);
+		setError(null);
+	}
+
 	return (
 		<main className="min-h-screen bg-zinc-950 text-white">
-			<div className="mx-auto max-w-2xl px-6 py-16">
+			<div className="mx-auto max-w-3xl px-6 py-16">
 
 				{/* Header */}
 				<div className="mb-10">
@@ -61,45 +71,55 @@ export default function QRCodeToolPage() {
 					</p>
 				</div>
 
-				{/* Input */}
-				<div className="space-y-4">
-          <textarea
-			  value={input}
-	          onChange={(e) => setInput(e.target.value)}
-	          placeholder="Enter text or URL..."
-	          className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-sm outline-none focus:border-zinc-600"
-	          rows={4}
-		  />
+				{/* Input Card */}
+				<Card className="p-5 bg-zinc-900/40 border-zinc-800">
+					<div className="space-y-4">
 
-					{error && (
-						<p className="text-sm text-red-400">
-							{error}
-						</p>
-					)}
+						<Textarea
+							value={input}
+							onChange={(e) => setInput(e.target.value)}
+							placeholder="Enter text or URL..."
+							className="min-h-[120px] bg-zinc-900 border-zinc-800 text-white"
+						/>
 
-					<button
-						onClick={generateQR}
-						disabled={loading}
-						className="rounded-xl bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-zinc-200 disabled:opacity-50"
-					>
-						{loading ? "Generating..." : "Generate QR Code"}
-					</button>
-				</div>
+						{error && (
+							<p className="text-sm text-red-400">
+								{error}
+							</p>
+						)}
+
+						<div className="flex gap-2">
+							<Button onClick={generateQR} disabled={loading}>
+								{loading ? "Generating..." : "Generate"}
+							</Button>
+
+							<Button
+								variant="secondary"
+								onClick={clearAll}
+								disabled={loading}
+							>
+								Clear
+							</Button>
+						</div>
+
+					</div>
+				</Card>
 
 				{/* Output */}
 				{qr && (
-					<div className="mt-10 space-y-4">
-						<div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 flex justify-center">
-							<img src={qr} alt="QR Code" />
+					<Card className="mt-8 p-8 bg-zinc-900/40 border-zinc-800 flex flex-col items-center gap-6">
+
+						<div className="rounded-xl bg-white p-4">
+							<img src={qr} alt="QR Code" className="h-64 w-64" />
 						</div>
 
-						<button
-							onClick={download}
-							className="rounded-xl border border-zinc-800 px-4 py-2 text-sm hover:bg-zinc-900"
-						>
-							Download PNG
-						</button>
-					</div>
+						<div className="flex gap-2">
+							<Button onClick={download}>
+								Download PNG
+							</Button>
+						</div>
+
+					</Card>
 				)}
 			</div>
 		</main>
