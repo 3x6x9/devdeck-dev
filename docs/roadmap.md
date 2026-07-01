@@ -5,11 +5,10 @@
 - [x] Create Next.js project
 - [x] Configure Tailwind CSS
 - [x] Configure shadcn/ui
-- [x] Define project architecture
-- [ ] Create application shell
-- [ ] Build dashboard
-- [ ] Create Tool Registry
-- [ ] Build QR Code Generator
+- [x] Define architecture
+- [x] Create Tool Registry
+- [x] Build Dashboard UI
+- [ ] QR Code Generator (NEXT)
 
 ---
 
