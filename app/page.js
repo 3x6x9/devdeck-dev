@@ -1,5 +1,6 @@
 import { tools } from "@/data/tools";
 import ToolCard from "@/features/dashboard/ToolCard";
+import ThemeToggle from "@/components/theme-toggle";
 
 export default function HomePage() {
   const featuredTools = tools.filter((t) => t.featured);
@@ -7,7 +8,7 @@ export default function HomePage() {
   return (
       <main className="min-h-screen bg-background text-foreground">
         <div className="mx-auto max-w-6xl px-6 py-16">
-
+          <ThemeToggle />
           {/* Header */}
           <header className="mb-12">
             <h1 className="text-5xl font-semibold tracking-tight">

@@ -7,14 +7,13 @@
 - [x] QR Code Generator
 - [x] Unix Time Converter
 - [x] ToolLayout system
-- [ ] Theme System (Dark / Light) ← NEXT
+- [x] Theme System (Dark / Light)
 - [ ] Dashboard v2 (categories + polish)
 
 ---
 
 ## Sprint 2
 
-- Unix Time Converter
 - Dashboard search
 - Tool categories
 - Empty states

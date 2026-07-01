@@ -59,7 +59,7 @@ Features:
 
 ### Feature Structure (ESTABLISHED)
 
-```
+```text
 features/
   dashboard/
     ToolCard.jsx

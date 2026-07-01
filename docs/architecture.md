@@ -32,7 +32,7 @@ Every new utility should feel like a natural addition to the platform rather tha
 
 ## Folder Structure
 
-```
+```text
 app/
 components/
 features/
@@ -62,7 +62,7 @@ Each feature owns its own implementation.
 
 Example:
 
-```
+```text
 features/
     dashboard/
     qr-code/
@@ -86,7 +86,7 @@ Examples:
 
 - Navbar
 - Footer
-- ToolCard
+- Dashboard-specific cards live under `features/dashboard/`
 - ThemeToggle
 
 ---

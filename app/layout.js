@@ -1,6 +1,5 @@
 import "./globals.css";
 import ThemeProvider from "@/components/theme-provider";
-import ThemeToggle from "@/components/theme-toggle";
 
 export const metadata = {
   title: "DevDeck",
@@ -12,7 +11,6 @@ export default function RootLayout({ children }) {
       <html lang="en" className="h-full antialiased" suppressHydrationWarning>
         <body className="min-h-full flex flex-col">
           <ThemeProvider>
-              <ThemeToggle />
               {children}
           </ThemeProvider>
         </body>

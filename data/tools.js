@@ -37,7 +37,7 @@ export const tools = [
 
 		href: "/tools/unix-time",
 
-		status: "coming-soon",
+		status: "available",
 
 		category: "Time",
 

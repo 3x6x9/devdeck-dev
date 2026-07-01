@@ -10,7 +10,6 @@ export default function ToolLayout({
 	return (
 		<main className="min-h-screen bg-background text-foreground">
 			<div className="mx-auto max-w-3xl px-6 py-16">
-
 				{/* Back navigation */}
 				<div className="mb-8">
 					<Link

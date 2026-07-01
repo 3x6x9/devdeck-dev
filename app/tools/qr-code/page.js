@@ -9,6 +9,7 @@ import ToolLayout from "@/features/tools/ToolLayout";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 const schema = z.string().min(1).max(1000);
 
@@ -46,11 +47,12 @@ export default function QRCodeToolPage() {
 
 	function download() {
 		if (!qr) return;
-
 		const a = document.createElement("a");
 		a.href = qr;
 		a.download = "devdeck-qr.png";
+		document.body.appendChild(a);
 		a.click();
+		document.body.removeChild(a);
 	}
 
 	function clearAll() {
@@ -105,7 +107,7 @@ export default function QRCodeToolPage() {
 				<Card className="mt-8 p-8 bg-background border border-input text-foreground flex flex-col items-center gap-6">
 
 					<div className="rounded-xl bg-white p-4">
-						<img src={qr} alt="QR Code" className="h-64 w-64" />
+						<Image src={qr} width={64} height={64} alt="QR Code" className="h-64 w-64" />
 					</div>
 
 					<div className="flex gap-2">
