@@ -5,7 +5,7 @@ export default function ToolCard({ tool }) {
 		<Link
 			href={tool.href}
 			className="
-    group relative rounded-xl border transition-all p-5
+    group relative rounded-xl border transition-all p-5 hover:-translate-y-0.5
 
     /* LIGHT MODE (default) */
     bg-white border-zinc-200 hover:border-zinc-300
