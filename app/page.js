@@ -5,12 +5,12 @@ export default function HomePage() {
   const featuredTools = tools.filter((t) => t.featured);
 
   return (
-      <main className="min-h-screen bg-zinc-950 text-white">
+      <main className="min-h-screen bg-background text-foreground">
         <div className="mx-auto max-w-6xl px-6 py-16">
 
           {/* Header */}
           <header className="mb-12">
-            <h1 className="text-4xl font-semibold tracking-tight">
+            <h1 className="text-5xl font-semibold tracking-tight">
               DevDeck
             </h1>
 

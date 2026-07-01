@@ -8,14 +8,14 @@ export default function ToolLayout({
 									   children,
 								   }) {
 	return (
-		<main className="min-h-screen bg-zinc-950 text-white">
+		<main className="min-h-screen bg-background text-foreground">
 			<div className="mx-auto max-w-3xl px-6 py-16">
 
 				{/* Back navigation */}
 				<div className="mb-8">
 					<Link
 						href="/"
-						className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition"
+						className="inline-flex items-center gap-2 text-sm text-zinc-400 dark:hover:text-white hover:text-black transition"
 					>
 						<ArrowLeft className="h-4 w-4" />
 						Back to dashboard

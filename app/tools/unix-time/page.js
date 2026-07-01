@@ -70,13 +70,13 @@ export default function UnixTimeToolPage() {
 		>
 
 			{/* Input */}
-			<Card className="p-5 bg-zinc-900/40 border-zinc-800 space-y-4">
+			<Card className="p-5 bg-background border border-input text-foreground space-y-4">
 
 				<Input
 					value={input}
 					onChange={(e) => setInput(e.target.value)}
 					placeholder="Enter Unix timestamp (e.g. 1700000000)"
-					className="bg-zinc-900 border-zinc-800"
+					className="bg-background border border-input text-foreground"
 				/>
 
 				{error && (
@@ -99,7 +99,7 @@ export default function UnixTimeToolPage() {
 
 			{/* Output */}
 			{result && (
-				<Card className="mt-8 p-5 bg-zinc-900/40 border-zinc-800 space-y-3">
+				<Card className="mt-8 p-5 bg-background border border-input text-foreground space-y-3">
 
 					<div>
 						<p className="text-xs text-zinc-500">Local Time</p>

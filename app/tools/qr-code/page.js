@@ -67,14 +67,14 @@ export default function QRCodeToolPage() {
 		>
 
 			{/* Input Card */}
-			<Card className="p-5 bg-zinc-900/40 border-zinc-800">
+			<Card className="p-5 bg-background border border-input text-foreground">
 				<div className="space-y-4">
 
 					<Textarea
 						value={input}
 						onChange={(e) => setInput(e.target.value)}
 						placeholder="Enter text or URL..."
-						className="min-h-[120px] bg-zinc-900 border-zinc-800"
+						className="min-h-[120px] bg-background border border-input text-foreground"
 					/>
 
 					{error && (
@@ -102,7 +102,7 @@ export default function QRCodeToolPage() {
 
 			{/* Output */}
 			{qr && (
-				<Card className="mt-8 p-8 bg-zinc-900/40 border-zinc-800 flex flex-col items-center gap-6">
+				<Card className="mt-8 p-8 bg-background border border-input text-foreground flex flex-col items-center gap-6">
 
 					<div className="rounded-xl bg-white p-4">
 						<img src={qr} alt="QR Code" className="h-64 w-64" />

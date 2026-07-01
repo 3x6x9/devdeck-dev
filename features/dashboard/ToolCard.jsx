@@ -5,25 +5,33 @@ export default function ToolCard({ tool }) {
 		<Link
 			href={tool.href}
 			className="
-        group relative rounded-xl border border-zinc-800
-        bg-zinc-900/40 p-5 transition-all
-        hover:border-zinc-600 hover:bg-zinc-900
-        hover:shadow-lg hover:shadow-black/40
-      "
+    group relative rounded-xl border transition-all p-5
+
+    /* LIGHT MODE (default) */
+    bg-white border-zinc-200 hover:border-zinc-300
+    hover:shadow-md hover:shadow-black/5
+
+    /* DARK MODE */
+    dark:bg-zinc-900/40 dark:border-zinc-800
+    dark:hover:bg-zinc-900
+    dark:hover:shadow-lg dark:hover:shadow-black/40
+  "
 		>
 			{/* Accent glow */}
 			<div
 				className={`
-          absolute inset-0 rounded-xl opacity-0 blur-xl transition-opacity
-          group-hover:opacity-20
-          ${
+    absolute inset-0 rounded-xl blur-xl transition-opacity
+    opacity-0 group-hover:opacity-100
+    dark:opacity-0 dark:group-hover:opacity-20
+
+    ${
 					tool.accent === "emerald"
-						? "bg-emerald-500"
+						? "bg-emerald-400/30 dark:bg-emerald-500"
 						: tool.accent === "cyan"
-							? "bg-cyan-500"
-							: "bg-zinc-500"
+							? "bg-cyan-400/30 dark:bg-cyan-500"
+							: "bg-zinc-300/40 dark:bg-zinc-500"
 				}
-        `}
+  `}
 			/>
 
 			<div className="relative">
