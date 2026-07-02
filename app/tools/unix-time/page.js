@@ -17,8 +17,9 @@ function formatTimestamp(value) {
 	if (Number.isNaN(num)) return null;
 
 	// Handle seconds vs milliseconds
+	const digitLength = value.replace("-", "").length;
 	const date =
-		value.length <= 10
+		digitLength <= 10
 			? new Date(num * 1000)
 			: new Date(num);
 

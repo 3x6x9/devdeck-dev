@@ -1,9 +1,9 @@
-import { tools } from "@/data/tools";
+import { tools, getFeaturedTools } from "@/data/tools";
 import ToolCard from "@/features/dashboard/ToolCard";
 import ThemeToggle from "@/components/theme-toggle";
 
 export default function HomePage() {
-  const featuredTools = tools.filter((t) => t.featured);
+  const featuredTools = getFeaturedTools();
 
   return (
       <main className="min-h-screen bg-background text-foreground">

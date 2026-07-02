@@ -1,9 +1,15 @@
 import Link from "next/link";
 
 export default function ToolCard({ tool }) {
+	const isAvailable = tool.status === "available";
+	const ACCENT_GLOW_CLASSES = {
+			emerald: "bg-emerald-400/30 dark:bg-emerald-500",
+			cyan: "bg-cyan-400/30 dark:bg-cyan-500",
+		};
 	return (
 		<Link
-			href={tool.href}
+			href={isAvailable ? tool.href : "#"}
+				aria-disabled={!isAvailable}
 			className="
     group relative rounded-xl border transition-all p-5 hover:-translate-y-0.5
 
@@ -24,30 +30,24 @@ export default function ToolCard({ tool }) {
     opacity-0 group-hover:opacity-100
     dark:opacity-0 dark:group-hover:opacity-20
 
-    ${
-					tool.accent === "emerald"
-						? "bg-emerald-400/30 dark:bg-emerald-500"
-						: tool.accent === "cyan"
-							? "bg-cyan-400/30 dark:bg-cyan-500"
-							: "bg-zinc-300/40 dark:bg-zinc-500"
-				}
+   ${ACCENT_GLOW_CLASSES[tool.accent] ?? "bg-zinc-300/40 dark:bg-zinc-500"}
   `}
 			/>
 
 			<div className="relative">
 				<div className="flex items-center gap-2">
 					{tool.icon && (
-						<tool.icon className="h-5 w-5 text-zinc-400" />
+						<tool.icon className="h-5 w-5 text-foreground" />
 					)}
 
 					<h3 className="font-medium">{tool.title}</h3>
 				</div>
 
-				<p className="mt-2 text-sm text-zinc-400">
+				<p className="mt-2 text-sm text-foreground">
 					{tool.description}
 				</p>
 
-				<div className="mt-4 text-sm text-zinc-500 transition-all group-hover:text-zinc-300">
+				<div className="mt-4 text-sm text-foreground transition-all group-hover:text-foreground">
 					Open tool →
 				</div>
 			</div>

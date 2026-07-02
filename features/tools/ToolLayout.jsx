@@ -14,7 +14,7 @@ export default function ToolLayout({
 				<div className="mb-8">
 					<Link
 						href="/"
-						className="inline-flex items-center gap-2 text-sm text-zinc-400 dark:hover:text-white hover:text-black transition"
+						className="inline-flex items-center gap-2 text-sm text-muted-foreground dark:hover:text-white hover:text-black transition"
 					>
 						<ArrowLeft className="h-4 w-4" />
 						Back to dashboard
@@ -24,7 +24,7 @@ export default function ToolLayout({
 				{/* Header */}
 				<header className="mb-10">
 					{category && (
-						<p className="mb-2 text-xs uppercase tracking-widest text-zinc-500">
+						<p className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">
 							{category}
 						</p>
 					)}
@@ -34,7 +34,7 @@ export default function ToolLayout({
 					</h1>
 
 					{description && (
-						<p className="mt-2 text-sm text-zinc-400">
+						<p className="mt-2 text-sm text-muted-foreground">
 							{description}
 						</p>
 					)}
