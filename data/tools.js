@@ -1,6 +1,6 @@
 // data/tools.js
 
-import { QrCode, Clock3 } from "lucide-react";
+import { QrCode, Clock3, CodeXml, Binary } from "lucide-react";
 
 /**
  * DevDeck Tool Registry
@@ -26,7 +26,7 @@ export const tools = [
 
 		featured: true,
 
-		tags: ["qr", "encode", "utility", "generator"],
+		tags: ["qr", "encode", "utility", "generator"]
 	},
 
 	{
@@ -47,8 +47,37 @@ export const tools = [
 
 		featured: false,
 
-		tags: ["time", "unix", "date"],
+		tags: ["time", "unix", "date"]
 	},
+	{
+		id: "url-encoder",
+		title: "URL Encoder",
+		description: "Encode and decode URLs safely.",
+		href: "/tools/url-encoder",
+		status: "available",
+		category: "Encoding",
+		icon: CodeXml,
+		accent: "emerald",
+		featured: false,
+		tags: ["url", "encode", "decode", "uri"]
+	},
+	{
+		id: "base64",
+		title: "Base64 Encoder",
+		description: "Encode and decode Base64 strings.",
+		href: "/tools/base64",
+		status: "available",
+		category: "Encoding",
+		accent: "sky",
+		icon: Binary,
+		tags: [
+			"base64",
+			"encode",
+			"decode",
+			"text"
+		],
+		featured: true
+	}
 ];
 
 /**
