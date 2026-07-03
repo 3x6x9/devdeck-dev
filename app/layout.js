@@ -16,7 +16,7 @@ const inter = Inter({
 
 export default function RootLayout({ children }) {
 	return (
-		<html lang="en" className={`${inter.className} h-full antialiased`} suppressHydrationWarning>
+		<html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
             <body className="min-h-full flex flex-col">
 				<ThemeProvider>
 					{children}

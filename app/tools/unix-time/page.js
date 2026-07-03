@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-const schema = z.string().regex(/^-?\d{1,20}$/, "Must be a numeric timestamp");
+const schema = z.string().regex(/^-?\d{1,15}$/, "Must be a numeric timestamp");
 
 function formatTimestamp(value) {
 	const num = Number(value);
