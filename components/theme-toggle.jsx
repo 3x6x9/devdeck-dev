@@ -17,10 +17,7 @@ export default function ThemeToggle() {
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button variant="outline" size="icon" aria-label="Toggle theme" className="
-						fixed top-4 right-4 z-50
-				   "
-				>
+				<Button variant="outline" size="icon" aria-label="Toggle theme">
 					<Sun className="h-5 w-5 dark:hidden" />
 					<Moon className="hidden h-5 w-5 dark:block" />
 				</Button>

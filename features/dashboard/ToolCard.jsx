@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cn } from "../../lib/utils";
 
 export default function ToolCard({ tool }) {
 	const isAvailable = tool.status === "available";
@@ -8,20 +9,22 @@ export default function ToolCard({ tool }) {
 		};
 	return (
 		<Link
+			aria-disabled={!isAvailable}
+			tabIndex={isAvailable ? undefined : -1}
 			href={isAvailable ? tool.href : "#"}
-				aria-disabled={!isAvailable}
-			className="
-    group relative rounded-xl border transition-all p-5 hover:-translate-y-0.5
-
-    /* LIGHT MODE (default) */
-    bg-white border-zinc-200 hover:border-zinc-300
-    hover:shadow-md hover:shadow-black/5
-
-    /* DARK MODE */
-    dark:bg-zinc-900/40 dark:border-zinc-800
-    dark:hover:bg-zinc-900
-    dark:hover:shadow-lg dark:hover:shadow-black/40
-  "
+				className={cn(
+						"group relative rounded-xl border transition-all p-5 hover:-translate-y-0.5\n" +
+					"\n" +
+					"    /* LIGHT MODE (default) */\n" +
+					"    bg-white border-zinc-200 hover:border-zinc-300\n" +
+					"    hover:shadow-md hover:shadow-black/5\n" +
+					"\n" +
+					"    /* DARK MODE */\n" +
+					"    dark:bg-zinc-900/40 dark:border-zinc-800\n" +
+					"    dark:hover:bg-zinc-900\n" +
+					"    dark:hover:shadow-lg dark:hover:shadow-black/40",
+					!isAvailable && "pointer-events-none opacity-60"
+				)}
 		>
 			{/* Accent glow */}
 			<div

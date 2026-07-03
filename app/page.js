@@ -8,21 +8,23 @@ export default function HomePage() {
   return (
       <main className="min-h-screen bg-background text-foreground">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <ThemeToggle />
           {/* Header */}
           <header className="mb-12">
-            <h1 className="text-5xl font-semibold tracking-tight">
-              DevDeck
-            </h1>
+            <div className="flex items-center justify-between">
+              <h1 className="text-5xl font-semibold tracking-tight">
+                DevDeck
+              </h1>
+              <ThemeToggle />
+            </div>
 
-            <p className="mt-2 text-zinc-400">
+            <p className="mt-2 text-muted-foreground">
               Modern developer utilities. Fast, private, and free.
             </p>
           </header>
 
           {/* Featured */}
           <section className="mb-10">
-            <h2 className="mb-4 text-sm uppercase tracking-widest text-zinc-500">
+            <h2 className="mb-4 text-sm uppercase tracking-widest text-muted-foreground">
               Featured
             </h2>
 
@@ -35,7 +37,7 @@ export default function HomePage() {
 
           {/* All tools */}
           <section>
-            <h2 className="mb-4 text-sm uppercase tracking-widest text-zinc-500">
+            <h2 className="mb-4 text-sm uppercase tracking-widest text-muted-foreground">
               Tools
             </h2>
 

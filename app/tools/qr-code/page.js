@@ -107,7 +107,7 @@ export default function QRCodeToolPage() {
 				<Card className="mt-8 p-8 bg-background border border-input text-foreground flex flex-col items-center gap-6">
 
 					<div className="rounded-xl bg-white p-4">
-						<Image src={qr} width={64} height={64} alt="QR Code" className="h-64 w-64" />
+						<Image src={qr} width={320} height={320} alt="QR Code" className="h-64 w-64" />
 					</div>
 
 					<div className="flex gap-2">

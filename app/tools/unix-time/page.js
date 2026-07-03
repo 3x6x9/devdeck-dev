@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-const schema = z.string().min(1).max(20);
+const schema = z.string().regex(/^-?\d{1,20}$/, "Must be a numeric timestamp");
 
 function formatTimestamp(value) {
 	const num = Number(value);
@@ -40,7 +40,7 @@ export default function UnixTimeToolPage() {
 		const check = schema.safeParse(input);
 
 		if (!check.success) {
-			setError("Please enter a valid timestamp.");
+			setError("Must be a numeric timestamp");
 			return;
 		}
 
@@ -103,12 +103,12 @@ export default function UnixTimeToolPage() {
 				<Card className="mt-8 p-5 bg-background border border-input text-foreground space-y-3">
 
 					<div>
-						<p className="text-xs text-zinc-500">Local Time</p>
+						<p className="text-xs text-muted-foreground">Local Time</p>
 						<p className="text-sm">{result.local}</p>
 					</div>
 
 					<div>
-						<p className="text-xs text-zinc-500">ISO Format</p>
+						<p className="text-xs text-muted-foreground">ISO Format</p>
 						<p className="text-sm">{result.iso}</p>
 					</div>
 
