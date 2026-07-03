@@ -1,7 +1,7 @@
-# DevDeck Session Memory
+# 📌 DevDeck Session Memory
 
 Last Updated:
-2026-07-01
+2026-07-03
 
 ---
 
@@ -9,14 +9,14 @@ Last Updated:
 
 DevDeck is now a **multi-tool developer platform** built with:
 
-- Next.js 16 (App Router)
-- React 19
-- JavaScript (no TypeScript)
-- Tailwind CSS v4
-- shadcn/ui
-- Zod
-- qrcode
-- next-themes
+* Next.js 16 (App Router)
+* React 19
+* JavaScript (no TypeScript)
+* Tailwind CSS v4
+* shadcn/ui
+* Zod
+* qrcode
+* next-themes
 
 Deployed target: Vercel Hobby
 
@@ -26,254 +26,423 @@ Deployed target: Vercel Hobby
 
 ## Core System (COMPLETED)
 
-### Tool Registry
+---
+
+## Tool Registry (SOURCE OF TRUTH)
+
 Location:
 `data/tools.js`
 
-- Single source of truth for all tools
-- Includes:
-    - id
-    - title
-    - description
-    - href
-    - category
-    - accent
-    - tags
-    - featured
+* Single source of truth for all tools
+* Stores:
+
+  * id
+  * title
+  * description
+  * href
+  * category
+  * accent
+  * tags
+  * featured
+  * icon (Lucide React component preferred)
 
 ---
 
-### Dashboard System (v1 COMPLETE)
+## Dashboard System (v1 COMPLETE)
 
 Location:
 `app/page.js`
 
 Features:
-- Tool grid rendering from registry
-- Featured tools section
-- Category-ready structure
-- Hover interactions implemented
-- Navigation to tool routes
+
+* Tool grid rendering from registry
+* Featured tools section
+* Category-ready structure
+* Hover interactions implemented
+* Navigation to tool routes
 
 ---
 
-### Feature Structure (ESTABLISHED)
+## Feature Structure (ESTABLISHED)
 
 ```text
 features/
   dashboard/
     ToolCard.jsx
+
   tools/
     ToolLayout.jsx
+    shared/ (planned)
 ```
 
 ---
 
-### Tool Layout System (v1 COMPLETE)
+## Tool Layout System (v1 COMPLETE)
 
 Location:
 `features/tools/ToolLayout.jsx`
 
 Features:
-- Shared layout wrapper for all tools
-- Back navigation to dashboard
-- Category display support
-- Consistent spacing + header structure
+
+* Shared layout wrapper for all tools
+* Back navigation to dashboard
+* Category display support
+* Consistent spacing + header structure
+* Theme-aware UI foundation
 
 ---
 
 # 🧰 Tools Implemented
 
-## 1. QR Code Generator (COMPLETE)
+---
+
+## 1. QR Code Generator (TIER 3 — COMPLETE)
 
 Route:
 `/tools/qr-code`
 
 Features:
-- Text/URL input
-- QR generation via `qrcode`
-- Zod validation
-- Download PNG
-- SaaS-style UI using shadcn components
-- Fully theme-compatible (light + dark)
+
+* Text/URL input
+* QR generation via `qrcode`
+* Download PNG
+* Loading states
+* SaaS-style UI
+
+### Architecture
+
+* Zod schema extracted to:
+  `lib/schemas/qrCodeSchema.js`
+
+* Validation strategy:
+  ✔ Tier 3 (Structured validation)
+  ✔ Zod used correctly for schema definition only
 
 ---
 
-## 2. Unix Time Converter (COMPLETE)
+## 2. Unix Time Converter (TIER 2 — COMPLETE)
 
 Route:
 `/tools/unix-time`
 
 Features:
-- Unix timestamp → readable date
-- ISO output
-- Validation
-- ToolLayout integration
-- Minimal UI
+
+* Unix timestamp → readable date
+* ISO output
+* Simple UX
+
+### Architecture Update
+
+* ❌ Removed Zod
+* ✔ Moved to Tier 2 validation system
+* ✔ Regex + functional validation only
+
+### Validation
+
+Location:
+`lib/validators/unixTime.js`
+
+* `isValidUnixInput`
+* `parseUnixTimestamp`
+
+---
+
+## 3. URL Encoder (TIER 1 — COMPLETE)
+
+Route:
+`/tools/url-encoder`
+
+Features:
+
+* Encode / Decode URL strings
+* Copy output
+* Clear input/output
+* maxLength enforcement
+
+### Architecture
+
+* ✔ No validation library used
+* ✔ Pure string transformation
+* ✔ Tier 1 classification (raw input tool)
+
+---
+
+## 4. Base64 Encoder (TIER 2 — COMPLETE)
+
+Route:
+`/tools/base64`
+
+Features:
+
+* Encode / Decode Base64
+* UTF-8 safe handling
+* Copy + clear actions
+* Error handling for invalid Base64
+
+### Architecture Split
+
+#### Encoding logic:
+
+`lib/encoding/base64.js`
+
+* encodeBase64
+* decodeBase64
+
+#### Validation logic:
+
+`lib/validators/base64.js`
+
+* isBase64
+
+### Classification:
+
+✔ Tier 2 (functional validation)
+
+---
+
+# 🧠 VALIDATION ARCHITECTURE (NEW SYSTEM)
+
+DevDeck now follows a strict 3-tier validation strategy:
+
+---
+
+## 🟢 Tier 1 — RAW INPUT (NO VALIDATION)
+
+Used when input is arbitrary text.
+
+Examples:
+
+* URL Encoder
+* Text utilities
+* Case converters
+
+Rules:
+
+* No Zod
+* No regex validation (except UX constraints like length)
+* Optional maxLength only
+
+---
+
+## 🟡 Tier 2 — FUNCTIONAL VALIDATION
+
+Used when input has format rules but is still string-based.
+
+Examples:
+
+* Base64
+* Unix timestamps
+* JSON (future)
+* JWT (future)
+
+Rules:
+
+* helper functions in `lib/validators/*`
+* try/catch parsing allowed
+* regex allowed if stable
+* NO Zod
+
+---
+
+## 🔵 Tier 3 — STRUCTURED VALIDATION (ZOD ZONE)
+
+Used for structured or multi-field data.
+
+Zod
+
+Examples:
+
+* QR Code Generator
+* multi-field forms
+* config-based tools
+
+Rules:
+
+* schema in `lib/schemas/*`
+* strict validation only
+* UI never contains schema logic
+
+---
+
+# 📁 NEW LIB ARCHITECTURE
+
+## Encoding layer (TRANSFORMERS)
+
+```text
+lib/
+  encoding/
+    base64.js
+```
+
+* encode/decode logic only
+* no validation logic
+
+---
+
+## Validators layer (TIER 2)
+
+```text
+lib/
+  validators/
+    base64.js
+    unixTime.js
+```
+
+* format checking
+* parsing validation
+* no UI logic
+
+---
+
+## Schemas layer (TIER 3)
+
+```text
+lib/
+  schemas/
+    qrCodeSchema.js
+```
+
+* Zod-only definitions
+* reusable structured validation
+
+---
+
+## Constants layer
+
+```text
+lib/
+  constants.js
+```
+
+* MAX_TEXT_INPUT_LENGTH (global rule)
+* future INPUT_LIMITS object planned
 
 ---
 
 # 🌗 Theme System (IMPLEMENTED)
 
 ## Library:
-- next-themes
+
+* next-themes
 
 ## Status:
-✔ Fully integrated  
+
+✔ Fully integrated
 ✔ Dark / Light / System modes supported
-
-## Theme Behavior:
-
-### Dark Mode
-- Glass-style UI
-- Neon accent glow
-- Zinc-based surfaces
-
-### Light Mode
-- Clean white UI
-- Soft borders
-- Subtle shadows
-- Pastel glow effects
 
 ---
 
 ## Key Fixes Applied
 
-### ToolCard (CRITICAL FIXED)
+### ToolCard
 
-- Container now theme-aware:
-    - light: `bg-white border-zinc-200`
-    - dark: `bg-zinc-900/40 border-zinc-800`
-
-- Hover behavior split per theme
-- Proper shadow scaling per mode
+* Theme-aware background system
+* Proper border separation
+* Hover scaling improvements
 
 ---
 
-### Accent Glow System (UPDATED)
+### Accent Glow System
 
-Now supports:
-
-- Dark mode: stronger neon glow (opacity controlled)
-- Light mode: soft pastel tint glow
-
-Uses:
-- `dark:` modifiers
-- alpha blending (`/30`, `/40`)
+* Dark mode: neon glow
+* Light mode: soft pastel glow
+* Tailwind alpha blending (`/30`, `/40`)
 
 ---
 
-# 🎨 UI System Status
+# 🎨 UI SYSTEM STATUS
 
 ## Tool Cards
 
-✔ Theme-aware container  
-✔ Accent glow system  
-✔ Hover lift effect (`-translate-y-0.5`)  
-✔ Smooth transitions  
-✔ SaaS-style interaction model
+✔ Theme-aware
+✔ Consistent spacing
+✔ SaaS-style interaction
+✔ Hover lift effect
 
 ---
 
 ## Design Direction
 
-DevDeck now follows:
+Inspired by:
 
-- Dark mode → “glass neon SaaS”
-- Light mode → “clean minimal SaaS”
-- Inspired by:
-    - Linear
-    - Vercel
-    - Raycast
+* Linear
+* Vercel
+* Raycast
+
+Two-mode system:
+
+* Dark → glass neon SaaS
+* Light → minimal clean SaaS
 
 ---
 
-# ⚙️ Current UX State
+# ⚙️ CURRENT UX STATE
 
 ## Working Well
-- Dashboard feels interactive
-- Tools are consistent in layout
-- Theme switching is fully functional
-- First 2 tools are production-grade
+
+* Dashboard is stable
+* Tool consistency is strong
+* Theme system is solid
+* First 4 tools are production-ready
+* Validation strategy is now standardized
+
+---
 
 ## Remaining UX Work
-- Dashboard 2.0 (structure upgrade)
-- Search system (lightweight filter)
-- Category grouping UI
-- Tool badges refinement
+
+* Dashboard 2.0 (category grouping)
+* Search/filter system
+* Shared tool UI components (future)
+* Badge system refinement
 
 ---
 
 # 🧭 CURRENT DEVELOPMENT PHASE
 
 ## Phase:
-👉 Platform Polish Phase (Post-Core System)
 
-We are no longer building base infrastructure.
+👉 Platform Architecture Refinement Phase
 
-We are now improving:
+We are no longer building core infrastructure.
 
-- UX consistency
-- visual hierarchy
-- navigation clarity
-- platform feel
+We are now:
 
----
-
-# 🎯 CURRENT TASK (IMPORTANT)
-
-## BEFORE Dashboard 2.0
-
-We must ensure:
-
-### ToolCard theme system is stable
-### Hover system works in both modes
-### Layout system is reusable
-### No duplicated styling exists
+* standardizing patterns
+* reducing duplication
+* improving consistency
+* preparing for scale (10–20+ tools)
 
 ---
 
-# 🚀 NEXT FEATURE: Dashboard 2.0
+# 🎯 CURRENT TASK PRIORITY
 
-Planned improvements:
+Before Dashboard 2.0:
 
-## 1. Category Grouping
-- Encoding
-- Time
-- (future: Dev Tools, Text Tools, Crypto)
+### MUST ENSURE
 
-## 2. Tool Grid Upgrade
-- Better spacing system
-- Visual hierarchy improvements
-
-## 3. Search (Light Version)
-- filter tools by name/tags
-
-## 4. Visual Polish Layer
-- improved hover behavior
-- category badges
-- refined glow system (already prepared)
+* Tier system is consistently followed
+* No Zod outside Tier 3
+* Validators isolated correctly
+* Encoding logic separated cleanly
+* ToolLayout reused across all tools
 
 ---
 
-# 🧠 KEY DESIGN DECISIONS (IMPORTANT)
+# 🚀 NEXT FEATURE PATH
 
-- No backend
-- No authentication
-- No database
-- Fully static deployment (Vercel Hobby safe)
-- Feature-first architecture
-- Tool registry is single source of truth
-- UI must be theme-aware by default
+Recommended next tools:
 
----
+## Encoding expansion
 
-# ⚠️ KNOWN RISKS
+* Base64 (done)
+* HTML Entities
+* URL Parser Tool
 
-- Dashboard may become visually dense with many tools
-- Search/filter system will be required soon
-- Category system must stay scalable
-- Tool layout must remain consistent across growth
+## Developer utilities
+
+* JSON Formatter (next best step)
+* UUID Generator
+* Hash Generator
 
 ---
 
@@ -286,32 +455,33 @@ Use this to continue exactly from here:
 You are continuing the DevDeck project.
 
 DevDeck is a Next.js 16 application using:
-- React 19
-- JavaScript
-- Tailwind CSS v4
-- shadcn/ui
-- Zod
-- next-themes
+
+* React 19
+* JavaScript
+* Tailwind CSS v4
+* shadcn/ui
+* Zod
+* next-themes
 
 Architecture:
-- Feature-first structure
-- Tool Registry in `data/tools.js`
-- ToolLayout system for all tools
-- Fully theme-aware UI (dark/light/system)
+
+* Feature-first structure
+* Tool Registry in `data/tools.js`
+* ToolLayout system for all tools
+* Fully theme-aware UI (dark/light/system)
+* Strict 3-tier validation system:
+
+  * Tier 1: raw input (no validation)
+  * Tier 2: functional validation (validators/)
+  * Tier 3: structured validation (Zod schemas)
 
 Current state:
-- Dashboard v1 complete
-- QR Code Generator complete
-- Unix Time Converter complete
-- Theme system fully implemented
-- ToolCard and ToolLayout are stable
+
+* QR Code Generator refactored (Tier 3)
+* Unix Time Converter refactored (Tier 2)
+* URL Encoder implemented (Tier 1)
+* Base64 Encoder implemented (Tier 2)
+* Encoding + validators + schemas architecture established
 
 Next step:
-Build Dashboard 2.0 with:
-- category grouping
-- improved layout hierarchy
-- search (light version)
-
-Please continue from current state.
-
----
+Continue building new tools (preferably JSON Formatter next) while maintaining strict adherence to the Tier validation system and feature-first architecture.
