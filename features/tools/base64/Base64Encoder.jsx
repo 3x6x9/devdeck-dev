@@ -37,6 +37,7 @@ export default function Base64Encoder() {
 		}
 
 		setError("");
+		setCopied(false);
 		setOutput(encodeBase64(input));
 	};
 
@@ -56,10 +57,12 @@ export default function Base64Encoder() {
 
 		try {
 			setError("");
+			setCopied(false);
 			setOutput(decodeBase64(input.trim()));
 		} catch {
 			setError("Invalid Base64 string.");
 			setOutput("");
+			setCopied(false);
 		}
 	};
 

@@ -57,7 +57,7 @@ export const tools = [
 		status: "available",
 		category: "Encoding",
 		icon: CodeXml,
-		accent: "emerald",
+		accent: "slate",
 		featured: false,
 		tags: ["url", "encode", "decode", "uri"]
 	},
@@ -68,7 +68,7 @@ export const tools = [
 		href: "/tools/base64",
 		status: "available",
 		category: "Encoding",
-		accent: "sky",
+		accent: "orange",
 		icon: Binary,
 		tags: [
 			"base64",

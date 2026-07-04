@@ -10,6 +10,7 @@ import { qrCodeSchema } from "@/lib/schemas/qrCodeSchema";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { INPUT_LIMITS } from "@/lib/constants";
 
 export default function QrCodeGenerator() {
 	const [input, setInput] = useState("");
@@ -24,7 +25,7 @@ export default function QrCodeGenerator() {
 		const result = qrCodeSchema.safeParse(input);
 
 		if (!result.success) {
-			setError(result.error.errors?.[0]?.message || "Invalid input.");
+			setError(result.error.issues?.[0]?.message || "Invalid input.");
 			return;
 		}
 
@@ -69,12 +70,22 @@ export default function QrCodeGenerator() {
 		>
 			{/* INPUT */}
 			<Card className="p-5 space-y-4">
-				<Textarea
-					value={input}
-					onChange={(e) => setInput(e.target.value)}
-					placeholder="Enter text or URL..."
-					className="min-h-[120px]"
-				/>
+				<div className="space-y-2">
+					<Textarea
+						value={input}
+						onChange={(e) => setInput(e.target.value)}
+						placeholder="Enter text or URL..."
+						className="min-h-[120px]"
+						maxLength={INPUT_LIMITS.QR_CODE}
+					/>
+					<div className="flex justify-end text-xs text-muted-foreground">
+						<span>
+    {input.length.toLocaleString()} /{" "}
+							{INPUT_LIMITS.QR_CODE.toLocaleString()}
+  </span>
+					</div>
+				</div>
+
 
 				{error && (
 					<p className="text-sm text-red-500">

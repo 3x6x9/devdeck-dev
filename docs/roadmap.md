@@ -1,6 +1,6 @@
 # DevDeck Roadmap
 
-## Sprint 1 — Foundation + Platform Base
+## TODO / DONE
 
 - [x] Dashboard v1
 - [x] Tool Registry
@@ -9,38 +9,18 @@
 - [x] ToolLayout system
 - [x] Theme System (Dark / Light)
 - [ ] Dashboard v2 (categories + polish)
-
----
-
-## Sprint 2
-
-- Dashboard search
-- Tool categories
-- Empty states
-
----
-
-## Sprint 3
-
-- UUID Generator
-- JWT Decoder
-- JSON Formatter
-
----
-
-## Sprint 4
-
-- Base64 Encoder / Decoder
-- URL Encoder
-- Hash Generator
-
----
-
-## Future
-
-- Favorites
-- Command Palette
-- Keyboard Shortcuts
-- PWA
-- Offline support
-- Tool usage analytics
+- [ ] Dashboard search
+- [ ] Tool categories
+- [ ] Empty states
+- [ ] UUID Generator
+- [ ] JWT Decoder
+- [ ] JSON Formatter
+- [x] Base64 Encoder / Decoder
+- [x] URL Encoder
+- [ ] Hash Generator
+- [ ] Favorites
+- [ ] Command Palette
+- [ ] Keyboard Shortcuts
+- [ ] PWA
+- [ ] Offline support
+- [ ] Tool usage analytics

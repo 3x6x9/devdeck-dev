@@ -314,8 +314,17 @@ lib/
   constants.js
 ```
 
-* MAX_TEXT_INPUT_LENGTH (global rule)
-* future INPUT_LIMITS object planned
+* INPUT_LIMITS (global rule)
+* values:
+```text
+  DEFAULT: 1000,
+  JSON: 100000,
+  BASE64: 50000,
+  JWT: 10000,
+  REGEX: 5000,
+  QR_CODE: 2000,
+  UNIX_TIME: 15
+```
 
 ---
 

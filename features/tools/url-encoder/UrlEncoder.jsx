@@ -29,6 +29,7 @@ export default function UrlEncoder() {
 			return;
 		}
 		setError("");
+		setCopied(false);
 		setOutput(encodeURIComponent(input));
 	};
 
@@ -41,9 +42,11 @@ export default function UrlEncoder() {
 		}
 		try {
 			setError("");
+			setCopied(false);
 			setOutput(decodeURIComponent(input));
 		} catch {
 			setOutput("");
+			setCopied(false);
 			setError("Invalid encoded URL.");
 		}
 	};
@@ -92,8 +95,7 @@ export default function UrlEncoder() {
 						className="min-h-36 resize-y"
 						maxLength={INPUT_LIMITS.DEFAULT}
 					/>
-					<div className="flex justify-between text-xs text-muted-foreground">
-						<span>Enter text or a URL.</span>
+					<div className="flex justify-end text-xs text-muted-foreground">
 						<span>
     {input.length.toLocaleString()} /{" "}
 							{INPUT_LIMITS.DEFAULT.toLocaleString()}

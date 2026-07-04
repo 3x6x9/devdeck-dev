@@ -4,22 +4,24 @@ import { cn } from "../../lib/utils";
 export default function ToolCard({ tool }) {
 	const isAvailable = tool.status === "available";
 	const ACCENT_GLOW_CLASSES = {
-			emerald: "bg-emerald-400/30 dark:bg-emerald-500",
-			cyan: "bg-cyan-400/30 dark:bg-cyan-500",
-		};
+		emerald: "bg-emerald-400/30 dark:bg-emerald-500",
+		cyan: "bg-cyan-400/30 dark:bg-cyan-500",
+		slate: "bg-slate-400/30 dark:bg-slate-500",
+		orange: "bg-orange-400/30 dark:bg-orange-500",
+	};
 	return (
 		<Link
 			aria-disabled={!isAvailable}
 			tabIndex={isAvailable ? undefined : -1}
 			href={isAvailable ? tool.href : "#"}
-				className={cn(
-					"group relative rounded-xl border transition-all p-5 hover:-translate-y-0.5",
-										// LIGHT MODE (default)
-											"bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md hover:shadow-black/5",
-										// DARK MODE
-											"dark:bg-zinc-900/40 dark:border-zinc-800 dark:hover:bg-zinc-900 dark:hover:shadow-lg dark:hover:shadow-black/40",
-					!isAvailable && "pointer-events-none opacity-60"
-				)}
+			className={cn(
+				"group relative rounded-xl border transition-all p-5 hover:-translate-y-0.5",
+				// LIGHT MODE (default)
+				"bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md hover:shadow-black/5",
+				// DARK MODE
+				"dark:bg-zinc-900/40 dark:border-zinc-800 dark:hover:bg-zinc-900 dark:hover:shadow-lg dark:hover:shadow-black/40",
+				!isAvailable && "pointer-events-none opacity-60"
+			)}
 		>
 			{/* Accent glow */}
 			<div
