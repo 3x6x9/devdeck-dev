@@ -7,6 +7,6 @@ export default function sitemap() {
 		url: `${BASE_URL}${page.route}`,
 		lastModified: page.lastModified,
 		changeFrequency: page.changeFrequency,
-		priority: page.route === "" ? 1 : 0.8
+		priority: page.route === "/" ? 1 : 0.8
 	}));
 }
