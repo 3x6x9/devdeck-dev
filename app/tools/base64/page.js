@@ -1,7 +1,7 @@
 import Base64Encoder from "@/features/tools/base64/Base64Encoder";
 
 export const metadata = {
-	title: "Base64 Encoder | DevDeck",
+	title: "Base64 Encoder",
 	description:
 		"Encode and decode Base64 strings safely with DevDeck.",
 };

@@ -5,7 +5,10 @@ import ThemeProvider from "@/components/theme-provider";
 import { Inter } from "next/font/google";
 
 export const metadata = {
-	title: "DevDeck",
+	title: {
+		template: "DevDeck | %s",
+		default: "DevDeck",
+	},
 	description: "Modern developer utilities. Fast, private, and free."
 };
 

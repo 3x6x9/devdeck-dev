@@ -1,7 +1,7 @@
 import QrCodeGenerator from "@/features/tools/qr-code/QrCodeGenerator";
 
 export const metadata = {
-	title: "QR Code Generator | DevDeck",
+	title: "QR Code Generator",
 	description:
 		"Generate QR codes instantly from text or URLs.",
 };

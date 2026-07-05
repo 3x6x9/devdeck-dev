@@ -1,7 +1,7 @@
 import UnixTimeConverter from "@/features/tools/unix-time/UnixTimeConverter";
 
 export const metadata = {
-	title: "Unix Time Converter | DevDeck",
+	title: "Unix Time Converter",
 	description:
 		"Convert Unix timestamps into readable dates instantly.",
 };
