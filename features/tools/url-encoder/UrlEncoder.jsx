@@ -9,11 +9,11 @@ import { Textarea } from "@/components/ui/textarea";
 import {
 	Alert,
 	AlertDescription,
-	AlertTitle,
+	AlertTitle
 } from "@/components/ui/alert";
 
 import { Copy, Check, Trash2, ArrowLeftRight } from "lucide-react";
-import {INPUT_LIMITS} from "@/lib/constants";
+import { INPUT_LIMITS } from "@/lib/constants";
 
 export default function UrlEncoder() {
 	const [input, setInput] = useState("");
@@ -21,25 +21,31 @@ export default function UrlEncoder() {
 	const [error, setError] = useState("");
 	const [copied, setCopied] = useState(false);
 
-	const handleEncode = () => {
+	const exceedsLimit = () => {
 		if (input.length > INPUT_LIMITS.DEFAULT) {
 			setError(
 				`Input cannot exceed ${INPUT_LIMITS.DEFAULT.toLocaleString()} characters.`
 			);
-			return;
+			return true;
 		}
-		setError("");
-		setCopied(false);
-		setOutput(encodeURIComponent(input));
+		return false;
+	};
+
+	const handleEncode = () => {
+		if (exceedsLimit()) return;
+		try {
+			setError("");
+			setCopied(false);
+			setOutput(encodeURIComponent(input));
+		} catch {
+			setOutput("");
+			setCopied(false);
+			setError("Invalid input for encoding.");
+		}
 	};
 
 	const handleDecode = () => {
-		if (input.length > INPUT_LIMITS.DEFAULT) {
-			setError(
-				`Input cannot exceed ${INPUT_LIMITS.DEFAULT.toLocaleString()} characters.`
-			);
-			return;
-		}
+		if (exceedsLimit()) return;
 		try {
 			setError("");
 			setCopied(false);
@@ -71,6 +77,7 @@ export default function UrlEncoder() {
 			}, 2000);
 		} catch (err) {
 			console.error(err);
+			setError("Unable to copy to clipboard.");
 		}
 	};
 
@@ -91,7 +98,12 @@ export default function UrlEncoder() {
 					<Textarea
 						placeholder="Enter text or a URL..."
 						value={input}
-						onChange={(e) => setInput(e.target.value)}
+						onChange={(e) => {
+							setInput(e.target.value);
+							setOutput("");
+							setError("");
+							setCopied(false);
+						}}
 						className="min-h-36 resize-y"
 						maxLength={INPUT_LIMITS.DEFAULT}
 					/>
@@ -131,7 +143,7 @@ export default function UrlEncoder() {
 
 				{error && (
 					<Alert variant="destructive">
-						<AlertTitle>Unable to decode</AlertTitle>
+						<AlertTitle>Error</AlertTitle>
 						<AlertDescription>{error}</AlertDescription>
 					</Alert>
 				)}

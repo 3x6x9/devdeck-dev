@@ -62,7 +62,7 @@ export default function UnixTimeConverter() {
 				/>
 
 				{error && (
-					<p className="text-sm text-red-500">
+					<p className="text-sm text-red-500" role="alert">
 						{error}
 					</p>
 				)}

@@ -102,7 +102,12 @@ export default function Base64Encoder() {
 
 					<Textarea
 						value={input}
-						onChange={(e) => setInput(e.target.value)}
+						onChange={(e) => {
+							setInput(e.target.value);
+							setOutput("");
+							setError("");
+							setCopied(false);
+						}}
 						placeholder="Enter text or Base64 string..."
 						maxLength={INPUT_LIMITS.DEFAULT}
 						className="min-h-36 resize-y"
