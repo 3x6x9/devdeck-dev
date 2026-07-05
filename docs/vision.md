@@ -26,18 +26,23 @@ It is a product-like toolbox where every utility should feel complete, intention
 ## Core Principles
 
 ### 1. Utility First
+
 Every feature must solve a real developer need.
 
 ### 2. No unnecessary dependencies
+
 Prefer native APIs and lightweight libraries.
 
 ### 3. Privacy by default
+
 No tracking, no user data collection.
 
 ### 4. Instant usability
+
 No login required. No friction.
 
 ### 5. Composability
+
 Every tool should feel like part of a unified system.
 
 ---

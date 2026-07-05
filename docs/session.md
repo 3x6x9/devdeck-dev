@@ -316,6 +316,7 @@ lib/
 
 * INPUT_LIMITS (global rule)
 * values:
+
 ```text
   DEFAULT: 1000,
   JSON: 100000,
@@ -427,7 +428,7 @@ We are now:
 
 Before Dashboard 2.0:
 
-### MUST ENSURE
+## MUST ENSURE
 
 * Tier system is consistently followed
 * No Zod outside Tier 3

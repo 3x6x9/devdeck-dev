@@ -49,7 +49,8 @@ export default function Base64Encoder() {
 			return;
 		}
 
-		if (!isBase64(input.replace(/\s+/g, ""))) {
+		const sanitized = input.replace(/\s+/g, "");
+		if (!isBase64(sanitized)) {
 			setError("Invalid Base64 string.");
 			setOutput("");
 			return;
@@ -58,7 +59,7 @@ export default function Base64Encoder() {
 		try {
 			setError("");
 			setCopied(false);
-			setOutput(decodeBase64(input.trim()));
+			setOutput(decodeBase64(sanitized));
 		} catch {
 			setError("Invalid Base64 string.");
 			setOutput("");

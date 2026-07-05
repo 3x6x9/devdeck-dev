@@ -23,4 +23,4 @@
 - [ ] Keyboard Shortcuts
 - [ ] PWA
 - [ ] Offline support
-- [ ] Tool usage analytics
+- [ ] Tool usage analytics anonymous/local-only metrics

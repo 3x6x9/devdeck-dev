@@ -11,6 +11,7 @@ The project is designed to be:
 - Free
 - Accessible
 - Secure
+- Minimal in distraction
 - Easy to extend
 
 Every new utility should feel like a natural addition to the platform rather than a separate application.
