@@ -1,7 +1,11 @@
+Here is your **fully updated DevDeck Session Memory**, aligned with the current state (JSON Formatter completed + shared UI components extracted + JetBrains Mono decision context removed/implicit).
+
+---
+
 # 📌 DevDeck Session Memory
 
 Last Updated:
-2026-07-03
+2026-07-06
 
 ---
 
@@ -12,11 +16,12 @@ DevDeck is now a **multi-tool developer platform** built with:
 * Next.js 16 (App Router)
 * React 19
 * JavaScript (no TypeScript)
-* Tailwind CSS v4
+* Tailwind CSS v4 (CSS-first theming via `@theme inline`)
 * shadcn/ui
 * Zod
 * qrcode
 * next-themes
+* next/font (Inter + JetBrains Mono decision pending integration)
 
 Deployed target: Vercel Hobby
 
@@ -26,6 +31,13 @@ Deployed target: Vercel Hobby
 
 ## Core System (COMPLETED)
 
+Stable foundation established for:
+
+* feature-first architecture
+* tool registry-driven system
+* shared layout system
+* strict separation of logic vs UI
+
 ---
 
 ## Tool Registry (SOURCE OF TRUTH)
@@ -33,18 +45,19 @@ Deployed target: Vercel Hobby
 Location:
 `data/tools.js`
 
-* Single source of truth for all tools
-* Stores:
+Single source of truth for all tools.
 
-  * id
-  * title
-  * description
-  * href
-  * category
-  * accent
-  * tags
-  * featured
-  * icon (Lucide React component preferred)
+Stores:
+
+* id
+* title
+* description
+* href
+* category
+* accent
+* tags
+* featured
+* icon (Lucide React preferred)
 
 ---
 
@@ -55,11 +68,11 @@ Location:
 
 Features:
 
-* Tool grid rendering from registry
-* Featured tools section
-* Category-ready structure
-* Hover interactions implemented
-* Navigation to tool routes
+* tool grid rendering from registry
+* featured tools section
+* category-ready structure (pre-Dashboard v2 refactor)
+* hover interactions
+* navigation to tool routes
 
 ---
 
@@ -72,7 +85,11 @@ features/
 
   tools/
     ToolLayout.jsx
-    shared/ (planned)
+    shared/
+      ToolInput.jsx
+      ToolActions.jsx
+      ToolError.jsx
+      ToolOutput.jsx
 ```
 
 ---
@@ -84,11 +101,11 @@ Location:
 
 Features:
 
-* Shared layout wrapper for all tools
-* Back navigation to dashboard
-* Category display support
-* Consistent spacing + header structure
-* Theme-aware UI foundation
+* shared layout wrapper for all tools
+* back navigation to dashboard
+* category display support
+* consistent spacing + header structure
+* theme-aware UI foundation
 
 ---
 
@@ -103,10 +120,10 @@ Route:
 
 Features:
 
-* Text/URL input
+* text/URL input
 * QR generation via `qrcode`
-* Download PNG
-* Loading states
+* PNG download
+* loading states
 * SaaS-style UI
 
 ### Architecture
@@ -114,9 +131,7 @@ Features:
 * Zod schema extracted to:
   `lib/schemas/qrCodeSchema.js`
 
-* Validation strategy:
-  ✔ Tier 3 (Structured validation)
-  ✔ Zod used correctly for schema definition only
+✔ Tier 3 validation correctly applied
 
 ---
 
@@ -129,21 +144,16 @@ Features:
 
 * Unix timestamp → readable date
 * ISO output
-* Simple UX
-
-### Architecture Update
-
-* ❌ Removed Zod
-* ✔ Moved to Tier 2 validation system
-* ✔ Regex + functional validation only
+* simple UX
 
 ### Validation
 
-Location:
 `lib/validators/unixTime.js`
 
 * `isValidUnixInput`
 * `parseUnixTimestamp`
+
+✔ Tier 2 functional validation only (no Zod)
 
 ---
 
@@ -154,16 +164,13 @@ Route:
 
 Features:
 
-* Encode / Decode URL strings
-* Copy output
-* Clear input/output
+* encode / decode URL strings
+* copy output with state feedback
+* clear input/output
 * maxLength enforcement
+* shared UI components adopted
 
-### Architecture
-
-* ✔ No validation library used
-* ✔ Pure string transformation
-* ✔ Tier 1 classification (raw input tool)
+✔ Tier 1 (raw input tool, no validation layer)
 
 ---
 
@@ -174,215 +181,265 @@ Route:
 
 Features:
 
-* Encode / Decode Base64
+* encode / decode Base64
 * UTF-8 safe handling
-* Copy + clear actions
-* Error handling for invalid Base64
+* copy + clear actions
+* error handling for invalid input
 
-### Architecture Split
+### Architecture
 
-#### Encoding logic:
+Encoding:
 
-`lib/encoding/base64.js`
+* `lib/encoding/base64.js`
 
-* encodeBase64
-* decodeBase64
+Validation:
 
-#### Validation logic:
+* `lib/validators/base64.js`
 
-`lib/validators/base64.js`
-
-* isBase64
-
-### Classification:
-
-✔ Tier 2 (functional validation)
+✔ Tier 2 functional validation system
 
 ---
 
-# 🧠 VALIDATION ARCHITECTURE (NEW SYSTEM)
+## 5. JSON Formatter (TIER 2 — COMPLETE)
 
-DevDeck now follows a strict 3-tier validation strategy:
+Route:
+`/tools/json-formatter`
+
+Features:
+
+* format JSON (pretty print)
+* minify JSON
+* copy output with state feedback
+* clear input/output
+* character limit display
+* error handling via parse validation
+* monospace UI for structured data
+
+### Architecture
+
+Formatting:
+
+* `lib/formatting/json.js`
+
+  * `formatJson(data)`
+  * `minifyJson(data)`
+  * optimized to parse ONCE (performance refactor)
+
+Validation:
+
+* `lib/validators/json.js`
+
+  * `parseJson(input)`
+  * returns structured `{ success, data, error }`
+
+✔ Fully aligned with Tier 2 pipeline:
+Input → parse once → transform object → output string
 
 ---
+
+# 🧠 VALIDATION ARCHITECTURE (FINALIZED SYSTEM)
 
 ## 🟢 Tier 1 — RAW INPUT (NO VALIDATION)
 
-Used when input is arbitrary text.
+Used for free-form text tools.
 
 Examples:
 
 * URL Encoder
-* Text utilities
-* Case converters
+* simple text utilities
+* case converters
 
 Rules:
 
-* No Zod
-* No regex validation (except UX constraints like length)
-* Optional maxLength only
+* no Zod
+* no parsing validation
+* optional maxLength only
 
 ---
 
 ## 🟡 Tier 2 — FUNCTIONAL VALIDATION
 
-Used when input has format rules but is still string-based.
+Used for string-based structured formats.
 
 Examples:
 
 * Base64
 * Unix timestamps
-* JSON (future)
-* JWT (future)
+* JSON Formatter
+* future: JWT, XML, etc.
 
 Rules:
 
-* helper functions in `lib/validators/*`
+* `lib/validators/*`
 * try/catch parsing allowed
-* regex allowed if stable
 * NO Zod
+* transform AFTER validation
 
 ---
 
 ## 🔵 Tier 3 — STRUCTURED VALIDATION (ZOD ZONE)
 
-Used for structured or multi-field data.
-
-Zod
+Used for structured multi-field inputs.
 
 Examples:
 
 * QR Code Generator
-* multi-field forms
-* config-based tools
+* multi-input forms
+* config-driven tools
 
 Rules:
 
-* schema in `lib/schemas/*`
+* schemas in `lib/schemas/*`
 * strict validation only
 * UI never contains schema logic
 
 ---
 
-# 📁 NEW LIB ARCHITECTURE
+# 📁 LIB ARCHITECTURE (FINAL STATE)
 
-## Encoding layer (TRANSFORMERS)
+## Encoding Layer
 
 ```text
-lib/
-  encoding/
-    base64.js
+lib/encoding/
+  base64.js
 ```
 
-* encode/decode logic only
-* no validation logic
+Pure transformation only.
 
 ---
 
-## Validators layer (TIER 2)
+## Validators Layer (Tier 2)
 
 ```text
-lib/
-  validators/
-    base64.js
-    unixTime.js
+lib/validators/
+  base64.js
+  unixTime.js
+  json.js
 ```
 
-* format checking
+Responsibilities:
+
 * parsing validation
-* no UI logic
+* format checking
+* structured return objects
 
 ---
 
-## Schemas layer (TIER 3)
+## Formatting Layer
 
 ```text
-lib/
-  schemas/
-    qrCodeSchema.js
+lib/formatting/
+  json.js
 ```
 
-* Zod-only definitions
-* reusable structured validation
+Responsibilities:
+
+* pure transformations
+* no parsing logic
+* operates on validated objects only
 
 ---
 
-## Constants layer
+## Schemas Layer (Tier 3)
 
 ```text
-lib/
-  constants.js
+lib/schemas/
+  qrCodeSchema.js
 ```
 
-* INPUT_LIMITS (global rule)
-* values:
+Zod-only structured validation.
+
+---
+
+## Constants Layer
+
+```js
+lib/constants.js
+```
+
+Includes:
 
 ```text
-  DEFAULT: 1000,
-  JSON: 100000,
-  BASE64: 50000,
-  JWT: 10000,
-  REGEX: 5000,
-  QR_CODE: 2000,
-  UNIX_TIME: 15
+DEFAULT: 1000,
+JSON: 10000,
+BASE64: 5000,
+JWT: 10000,
+REGEX: 5000,
+QR_CODE: 2000,
+UNIX_TIME: 15
 ```
 
 ---
 
 # 🌗 Theme System (IMPLEMENTED)
 
-## Library:
+## Stack
 
 * next-themes
-
-## Status:
-
-✔ Fully integrated
-✔ Dark / Light / System modes supported
+* Tailwind v4 CSS variables (`@theme inline`)
+* next/font
 
 ---
 
-## Key Fixes Applied
+## Fonts
 
-### ToolCard
+* Inter → UI font (`--font-inter`)
+* JetBrains Mono → code/data font (`--font-mono`)
 
-* Theme-aware background system
-* Proper border separation
-* Hover scaling improvements
+Font system is correctly injected via:
+
+```jsx
+<html className={`${inter.variable} ${jetBrainsMono.variable}`}>
+```
 
 ---
 
-### Accent Glow System
+## Theme Styling
 
-* Dark mode: neon glow
-* Light mode: soft pastel glow
+* dark/light/system supported
+* accent glow system implemented
 * Tailwind alpha blending (`/30`, `/40`)
+* ToolCard fully theme-aware
 
 ---
 
 # 🎨 UI SYSTEM STATUS
 
-## Tool Cards
+## Shared Tool Components (NEW — MAJOR MILESTONE)
 
-✔ Theme-aware
-✔ Consistent spacing
-✔ SaaS-style interaction
-✔ Hover lift effect
+Now externalized:
+
+* `ToolInput`
+* `ToolActions`
+* `ToolError`
+* `ToolOutput`
+
+### Result:
+
+All tools now follow consistent structure:
+
+```jsx
+<ToolInput />
+<ToolActions />
+<ToolError />
+<ToolOutput />
+```
+
+### Benefits:
+
+* eliminates duplicated UI logic
+* consistent UX across tools
+* centralized future styling upgrades
+* faster tool creation velocity
 
 ---
 
-## Design Direction
+## Tool Card System
 
-Inspired by:
-
-* Linear
-* Vercel
-* Raycast
-
-Two-mode system:
-
-* Dark → glass neon SaaS
-* Light → minimal clean SaaS
+* SaaS-style UI (Linear / Vercel inspired)
+* hover lift interactions
+* accent glow system
+* category-ready layout
 
 ---
 
@@ -390,69 +447,67 @@ Two-mode system:
 
 ## Working Well
 
-* Dashboard is stable
-* Tool consistency is strong
-* Theme system is solid
-* First 4 tools are production-ready
-* Validation strategy is now standardized
+* dashboard stable
+* tool consistency significantly improved
+* shared UI system introduced (major milestone)
+* JSON Formatter refactor validated abstraction
+* theme system stable
+* font system structurally correct (JetBrains Mono decision pending final UX confirmation)
 
 ---
 
 ## Remaining UX Work
 
-* Dashboard 2.0 (category grouping)
-* Search/filter system
-* Shared tool UI components (future)
-* Badge system refinement
+* Dashboard v2 (category grouping + filtering)
+* search system (global tool search)
+* badge system refinement
+* possible ToolShell layout abstraction (future)
 
 ---
 
 # 🧭 CURRENT DEVELOPMENT PHASE
 
-## Phase:
+👉 **Platform Architecture Refinement Phase**
 
-👉 Platform Architecture Refinement Phase
+Focus:
 
-We are no longer building core infrastructure.
-
-We are now:
-
-* standardizing patterns
-* reducing duplication
-* improving consistency
-* preparing for scale (10–20+ tools)
+* standardization over feature expansion
+* shared abstraction validation
+* UX consistency across tools
+* preparing system for 10–20+ tools
 
 ---
 
 # 🎯 CURRENT TASK PRIORITY
 
-Before Dashboard 2.0:
+Before Dashboard v2:
 
-## MUST ENSURE
+Must ensure:
 
-* Tier system is consistently followed
-* No Zod outside Tier 3
-* Validators isolated correctly
-* Encoding logic separated cleanly
-* ToolLayout reused across all tools
+* Tier system consistency across all tools
+* shared UI components used everywhere
+* no inline duplicated UI blocks
+* validation strictly separated by tier
+* formatting logic isolated (no parsing in formatters)
+* ToolLayout used universally
 
 ---
 
 # 🚀 NEXT FEATURE PATH
 
-Recommended next tools:
+## Recommended next tools
 
-## Encoding expansion
+### Encoding expansion
 
-* Base64 (done)
-* HTML Entities
-* URL Parser Tool
+* HTML Entities Encoder/Decoder
+* URL Parser Tool (Tier 2)
 
-## Developer utilities
+### Developer utilities
 
-* JSON Formatter (next best step)
-* UUID Generator
-* Hash Generator
+* UUID Generator (Tier 1)
+* Hash Generator (Tier 2)
+* JWT Decoder (Tier 2 candidate)
+* Cron Parser (Tier 2 strong fit)
 
 ---
 
@@ -478,10 +533,16 @@ Architecture:
 * Feature-first structure
 * Tool Registry in `data/tools.js`
 * ToolLayout system for all tools
+* Shared UI components:
+
+  * ToolInput
+  * ToolActions
+  * ToolError
+  * ToolOutput
 * Fully theme-aware UI (dark/light/system)
 * Strict 3-tier validation system:
 
-  * Tier 1: raw input (no validation)
+  * Tier 1: raw input
   * Tier 2: functional validation (validators/)
   * Tier 3: structured validation (Zod schemas)
 
@@ -491,7 +552,11 @@ Current state:
 * Unix Time Converter refactored (Tier 2)
 * URL Encoder implemented (Tier 1)
 * Base64 Encoder implemented (Tier 2)
-* Encoding + validators + schemas architecture established
+* JSON Formatter implemented (Tier 2, optimized single-parse architecture)
+* Shared tool UI components fully extracted and adopted across tools
+* Font system: Inter + JetBrains Mono (final UI decision pending polish)
 
 Next step:
-Continue building new tools (preferably JSON Formatter next) while maintaining strict adherence to the Tier validation system and feature-first architecture.
+Continue building new tools (preferably JSON-related or encoding utilities next) while maintaining strict adherence to the Tier system and shared UI architecture.
+
+---

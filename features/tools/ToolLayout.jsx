@@ -5,7 +5,7 @@ export default function ToolLayout({
 									   title,
 									   description,
 									   category,
-									   children,
+									   children
 								   }) {
 	return (
 		<main className="min-h-screen bg-background text-foreground">
@@ -41,7 +41,7 @@ export default function ToolLayout({
 				</header>
 
 				{/* Content */}
-				<div>
+				<div className="space-y-6">
 					{children}
 				</div>
 

@@ -14,7 +14,7 @@
 - [ ] Empty states
 - [ ] UUID Generator
 - [ ] JWT Decoder
-- [ ] JSON Formatter
+- [x] JSON Formatter
 - [x] Base64 Encoder / Decoder
 - [x] URL Encoder
 - [ ] Hash Generator

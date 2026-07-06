@@ -2,7 +2,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ThemeProvider from "@/components/theme-provider";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 
 export const metadata = {
 	title: {
@@ -17,9 +17,15 @@ const inter = Inter({
     subsets: ["latin"]
 });
 
+const jetBrainsMono = JetBrains_Mono({
+	subsets: ['latin'],
+	variable: '--font-mono',
+	display: 'swap',
+})
+
 export default function RootLayout({ children }) {
 	return (
-		<html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+		<html lang="en" className={`${inter.variable} ${jetBrainsMono.variable} h-full antialiased`} suppressHydrationWarning>
             <body className="min-h-full flex flex-col">
 				<ThemeProvider>
 					{children}

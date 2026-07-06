@@ -1,6 +1,6 @@
 // data/tools.js
 
-import { QrCode, Clock3, CodeXml, Binary } from "lucide-react";
+import { QrCode, Clock3, CodeXml, Binary, Braces } from "lucide-react";
 
 /**
  * DevDeck Tool Registry
@@ -77,6 +77,18 @@ export const tools = [
 			"text"
 		],
 		featured: true
+	},
+	{
+		id: "json-formatter",
+		title: "JSON Formatter",
+		description: "Format, validate and minify JSON.",
+		href: "/tools/json-formatter",
+		category: "Developer Utilities",
+		accent: "red",
+		featured: true,
+		tags: ["json", "formatter", "validator"],
+		icon: Braces,
+		status: "available"
 	}
 ];
 
