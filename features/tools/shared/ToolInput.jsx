@@ -4,10 +4,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 export default function ToolInput({
-									  value,
+									  value = "",
 									  onChange,
 									  placeholder,
-									  maxLength,
+									  maxLength = 0,
 									  extraText = false
 								  }) {
 	return (
@@ -22,6 +22,7 @@ export default function ToolInput({
 				maxLength={maxLength}
 				onChange={(e) => onChange(e.target.value)}
 				className="min-h-36 resize-y font-mono"
+				aria-label="Textarea Input"
 			/>
 
 			<div className={

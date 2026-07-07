@@ -11,12 +11,14 @@ const ACCENT_GLOW_CLASSES = {
 
 export default function ToolCard({ tool }) {
 	const isAvailable = tool.status === "available";
+	const Wrapper = isAvailable ? Link : "div";
+	const wrapperProps = isAvailable
+		? { href: tool.href }
+		: { "aria-disabled": true };
 
 	return (
-		<Link
-			aria-disabled={!isAvailable}
-			tabIndex={isAvailable ? undefined : -1}
-			href={isAvailable ? tool.href : "#"}
+		<Wrapper
+			{...wrapperProps}
 			className={cn(
 				"group relative rounded-xl border transition-all p-5 hover:-translate-y-0.5",
 				// LIGHT MODE (default)
@@ -28,13 +30,9 @@ export default function ToolCard({ tool }) {
 		>
 			{/* Accent glow */}
 			<div
-				className={`
-    absolute inset-0 rounded-xl blur-xl transition-opacity
-    opacity-0 group-hover:opacity-100
-    dark:opacity-0 dark:group-hover:opacity-20
-
-   ${ACCENT_GLOW_CLASSES[tool.accent] ?? "bg-zinc-300/40 dark:bg-zinc-500"}
-  `}
+				className={cn("absolute inset-0 rounded-xl blur-xl transition-opacity",
+					"opacity-0 group-hover:opacity-100 dark:opacity-0 dark:group-hover:opacity-20",
+					ACCENT_GLOW_CLASSES[tool.accent] ?? "bg-zinc-300/40 dark:bg-zinc-500")}
 			/>
 
 			<div className="relative">
@@ -54,6 +52,6 @@ export default function ToolCard({ tool }) {
 					Open tool →
 				</div>
 			</div>
-		</Link>
+		</Wrapper>
 	);
 }

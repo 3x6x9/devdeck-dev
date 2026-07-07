@@ -1,7 +1,3 @@
-Here is your **fully updated DevDeck Session Memory**, aligned with the current state (JSON Formatter completed + shared UI components extracted + JetBrains Mono decision context removed/implicit).
-
----
-
 # 📌 DevDeck Session Memory
 
 Last Updated:

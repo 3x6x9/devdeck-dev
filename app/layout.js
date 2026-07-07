@@ -5,6 +5,7 @@ import ThemeProvider from "@/components/theme-provider";
 import { Inter, JetBrains_Mono } from "next/font/google";
 
 export const metadata = {
+	metadataBase: new URL(process.env.SITE_URL),
 	title: {
 		template: "DevDeck | %s",
 		default: "DevDeck",

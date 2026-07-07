@@ -46,61 +46,32 @@ export default function JsonFormatter() {
 		return false;
 	};
 
-	const handleFormat = () => {
+	const runTransform = (transformFn, errorMessage) => {
 		if (exceedsLimit()) return;
-
 		try {
 			setError("");
 			setCopied(false);
-
 			if (!input.trim()) {
 				setOutput("");
 				setError("Please enter some JSON.");
 				return;
 			}
-
 			const result = parseJson(input);
-
 			if (!result.success) {
 				setOutput("");
 				setError(result.error);
 				return;
 			}
-
-			setOutput(formatJson(result.data));
+			setOutput(transformFn(result.data));
 		} catch {
 			setOutput("");
-			setError("Unable to format JSON.");
+			setError(errorMessage);
 		}
 	};
 
-	const handleMinify = () => {
-		if (exceedsLimit()) return;
+	const handleFormat = () => runTransform(formatJson, "Unable to format JSON.");
 
-		try {
-			setError("");
-			setCopied(false);
-
-			if (!input.trim()) {
-				setOutput("");
-				setError("Please enter some JSON.");
-				return;
-			}
-
-			const result = parseJson(input);
-
-			if (!result.success) {
-				setOutput("");
-				setError(result.error);
-				return;
-			}
-
-			setOutput(minifyJson(result.data));
-		} catch {
-			setOutput("");
-			setError("Unable to minify JSON.");
-		}
-	};
+	const handleMinify = () => runTransform(minifyJson, "Unable to minify JSON.");
 
 	const handleClear = () => {
 		setInput("");
