@@ -3,16 +3,7 @@
 import { useState } from "react";
 import ToolLayout from "@/features/tools/ToolLayout";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
-import {
-	Alert,
-	AlertDescription,
-	AlertTitle
-} from "@/components/ui/alert";
-
-import { Copy, Check, Trash2, Binary, ArrowLeftRight } from "lucide-react";
+import { Trash2, ArrowLeftRight } from "lucide-react";
 
 import {
 	encodeBase64,
@@ -32,13 +23,29 @@ export default function Base64Encoder() {
 	const [error, setError] = useState("");
 	const [copied, setCopied] = useState(false);
 
-	const handleEncode = () => {
+	const handleKeyDown = (e) => {
+		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+			e.preventDefault();
+			handleEncode();
+		}
+
+		if (e.key === "Escape") {
+			handleClear();
+		}
+	};
+
+	const exceedsLimit = () => {
 		if (input.length > INPUT_LIMITS.BASE64) {
 			setError(
 				`Input cannot exceed ${INPUT_LIMITS.BASE64.toLocaleString()} characters.`
 			);
-			return;
+			return true;
 		}
+		return false;
+	};
+
+	const handleEncode = () => {
+		if (exceedsLimit()) return;
 
 		setError("");
 		setCopied(false);
@@ -46,12 +53,7 @@ export default function Base64Encoder() {
 	};
 
 	const handleDecode = () => {
-		if (input.length > INPUT_LIMITS.BASE64) {
-			setError(
-				`Input cannot exceed ${INPUT_LIMITS.BASE64.toLocaleString()} characters.`
-			);
-			return;
-		}
+		if (exceedsLimit()) return;
 
 		const sanitized = input.replace(/\s+/g, "");
 		if (!isBase64(sanitized)) {
@@ -88,6 +90,7 @@ export default function Base64Encoder() {
 			setTimeout(() => setCopied(false), 2000);
 		} catch (err) {
 			console.error(err);
+			setError("Unable to copy to clipboard.");
 		}
 	};
 
@@ -106,6 +109,7 @@ export default function Base64Encoder() {
 					setError("");
 					setCopied(false);
 				}}
+				onKeyDown={handleKeyDown}
 				placeholder="Enter text or Base64 string..."
 				maxLength={INPUT_LIMITS.BASE64}
 				extraText={true}
@@ -143,7 +147,7 @@ export default function Base64Encoder() {
 				copied={copied}
 				onCopy={handleCopy}
 			/>
-			
+
 		</ToolLayout>
 	);
 }

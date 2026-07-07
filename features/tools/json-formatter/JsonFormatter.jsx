@@ -4,22 +4,7 @@ import { useState } from "react";
 
 import ToolLayout from "@/features/tools/ToolLayout";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
-import {
-	Alert,
-	AlertDescription,
-	AlertTitle
-} from "@/components/ui/alert";
-
-import {
-	Check,
-	Copy,
-	Trash2,
-	Minimize2,
-	Maximize2, ArrowLeftRight
-} from "lucide-react";
+import { Trash2, Minimize2, Maximize2 } from "lucide-react";
 
 import { INPUT_LIMITS } from "@/lib/constants";
 import { formatJson, minifyJson } from "@/lib/formatting/json";
@@ -34,6 +19,17 @@ export default function JsonFormatter() {
 	const [output, setOutput] = useState("");
 	const [error, setError] = useState("");
 	const [copied, setCopied] = useState(false);
+
+	const handleKeyDown = (e) => {
+		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+			e.preventDefault();
+			handleFormat();
+		}
+
+		if (e.key === "Escape") {
+			handleClear();
+		}
+	};
 
 	const exceedsLimit = () => {
 		if (input.length > INPUT_LIMITS.JSON) {
@@ -112,6 +108,7 @@ export default function JsonFormatter() {
 					setError("");
 					setCopied(false);
 				}}
+				onKeyDown={handleKeyDown}
 				placeholder="Paste your JSON here..."
 				maxLength={INPUT_LIMITS.JSON}
 			/>

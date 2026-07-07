@@ -43,8 +43,8 @@ The registry powers:
 - Dashboard
 - Navigation
 - Search
-- Categories
-- Future sitemap
+- Categories 
+- sitemap
 - Related tools
 
 This provides a single source of truth.

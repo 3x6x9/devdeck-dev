@@ -8,15 +8,29 @@ import ToolLayout from "@/features/tools/ToolLayout";
 import { qrCodeSchema } from "@/lib/schemas/qrCodeSchema";
 
 import { Card } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { INPUT_LIMITS } from "@/lib/constants";
+import ToolError from "../shared/ToolError";
+import ToolActions from "../shared/ToolActions";
+import { Trash2 } from "lucide-react";
+import ToolInput from "@/features/tools/shared/ToolInput";
 
 export default function QrCodeGenerator() {
 	const [input, setInput] = useState("");
 	const [qr, setQr] = useState(null);
 	const [error, setError] = useState("");
 	const [loading, setLoading] = useState(false);
+
+	const handleKeyDown = (e) => {
+		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+			e.preventDefault();
+			generateQR();
+		}
+
+		if (e.key === "Escape") {
+			clearAll();
+		}
+	};
 
 	async function generateQR() {
 		setError("");
@@ -34,7 +48,7 @@ export default function QrCodeGenerator() {
 
 			const dataUrl = await QRCode.toDataURL(result.data, {
 				width: 320,
-				margin: 2,
+				margin: 2
 			});
 
 			setQr(dataUrl);
@@ -70,42 +84,33 @@ export default function QrCodeGenerator() {
 		>
 			{/* INPUT */}
 			<Card className="p-5 space-y-4">
-				<div className="space-y-2">
-					<Textarea
-						value={input}
-						onChange={(e) => setInput(e.target.value)}
-						placeholder="Enter text or URL..."
-						className="min-h-[120px]"
-						maxLength={INPUT_LIMITS.QR_CODE}
-					/>
-					<div className="flex justify-end text-xs text-muted-foreground">
-						<span>
-    {input.length.toLocaleString()} /{" "}
-							{INPUT_LIMITS.QR_CODE.toLocaleString()}
-  </span>
-					</div>
-				</div>
+				<ToolInput
+					value={input}
+					onChange={(value) => {
+						setInput(value);
+						setQr(null);
+						setError("");
+					}}
+					onKeyDown={handleKeyDown}
+					placeholder="Enter text or URL..."
+					maxLength={INPUT_LIMITS.QR_CODE}
+				/>
 
+				<ToolError error={error} />
 
-				{error && (
-					<p className="text-sm text-red-500">
-						{error}
-					</p>
-				)}
-
-				<div className="flex gap-2">
-					<Button onClick={generateQR} disabled={loading}>
-						{loading ? "Generating..." : "Generate"}
-					</Button>
-
-					<Button
-						variant="secondary"
-						onClick={clearAll}
-						disabled={loading}
-					>
-						Clear
-					</Button>
-				</div>
+				<ToolActions
+					actions={[
+						{
+							label: loading ? "Generating..." : "Generate",
+							onClick: generateQR
+						}, {
+							label: "Clear",
+							icon: Trash2,
+							variant: "outline",
+							onClick: clearAll
+						}
+					]}
+				/>
 			</Card>
 
 			{/* OUTPUT */}
@@ -118,6 +123,7 @@ export default function QrCodeGenerator() {
 							height={320}
 							alt="QR Code"
 							className="h-64 w-64"
+							unoptimized={true}
 						/>
 					</div>
 

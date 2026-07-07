@@ -5,18 +5,28 @@ import { useState } from "react";
 import ToolLayout from "@/features/tools/ToolLayout";
 
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { INPUT_LIMITS } from "@/lib/constants";
-import {
-	isValidUnixInput,
-	parseUnixTimestamp,
-} from "@/lib/validators/unixTime";
+import { isValidUnixInput, parseUnixTimestamp } from "@/lib/validators/unixTime";
+import ToolInput from "@/features/tools/shared/ToolInput";
+import ToolError from "@/features/tools/shared/ToolError";
+import { Trash2 } from "lucide-react";
+import ToolActions from "@/features/tools/shared/ToolActions";
 
 export default function UnixTimeConverter() {
 	const [input, setInput] = useState("");
 	const [result, setResult] = useState(null);
 	const [error, setError] = useState("");
+
+	const handleKeyDown = (e) => {
+		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+			e.preventDefault();
+			convert();
+		}
+
+		if (e.key === "Escape") {
+			clear();
+		}
+	};
 
 	function convert() {
 		setError("");
@@ -36,7 +46,7 @@ export default function UnixTimeConverter() {
 
 		setResult({
 			local: date.toLocaleString(),
-			iso: date.toISOString(),
+			iso: date.toISOString()
 		});
 	}
 
@@ -54,28 +64,34 @@ export default function UnixTimeConverter() {
 		>
 			{/* INPUT */}
 			<Card className="p-5 space-y-4">
-				<Input
+				<ToolInput
 					value={input}
-					onChange={(e) => setInput(e.target.value)}
+					onChange={(value) => {
+						setInput(value);
+						setResult(null);
+						setError("");
+					}}
+					onKeyDown={handleKeyDown}
 					placeholder="Enter Unix timestamp (e.g. 1700000000)"
 					maxLength={INPUT_LIMITS.UNIX_TIME}
+					unixTime={true}
 				/>
 
-				{error && (
-					<p className="text-sm text-red-500" role="alert">
-						{error}
-					</p>
-				)}
+				<ToolError error={error} />
 
-				<div className="flex gap-2">
-					<Button onClick={convert}>
-						Convert
-					</Button>
-
-					<Button variant="secondary" onClick={clear}>
-						Clear
-					</Button>
-				</div>
+				<ToolActions
+					actions={[
+						{
+							label: "Convert",
+							onClick: convert
+						}, {
+							label: "Clear",
+							icon: Trash2,
+							variant: "outline",
+							onClick: clear
+						}
+					]}
+				/>
 			</Card>
 
 			{/* OUTPUT */}

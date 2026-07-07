@@ -13,7 +13,7 @@
 - [ ] Tool categories
 - [ ] Empty states
 - [ ] UUID Generator
-- [ ] JWT Decoder
+- [x] JWT Decoder
 - [x] JSON Formatter
 - [x] Base64 Encoder / Decoder
 - [x] URL Encoder
@@ -23,4 +23,3 @@
 - [ ] Keyboard Shortcuts
 - [ ] PWA
 - [ ] Offline support
-- [ ] Tool usage analytics anonymous/local-only metrics

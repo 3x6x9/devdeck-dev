@@ -16,6 +16,17 @@ export default function UrlEncoder() {
 	const [error, setError] = useState("");
 	const [copied, setCopied] = useState(false);
 
+	const handleKeyDown = (e) => {
+		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+			e.preventDefault();
+			handleEncode();
+		}
+
+		if (e.key === "Escape") {
+			handleClear();
+		}
+	};
+
 	const exceedsLimit = () => {
 		if (input.length > INPUT_LIMITS.DEFAULT) {
 			setError(
@@ -93,6 +104,7 @@ export default function UrlEncoder() {
 					setError("");
 					setCopied(false);
 				}}
+				onKeyDown={handleKeyDown}
 				placeholder="Enter text or a URL..."
 				maxLength={INPUT_LIMITS.DEFAULT}
 			/>
