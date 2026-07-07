@@ -343,7 +343,7 @@ Do **NOT** implement immediately.
 
 Potential v2 improvements:
 
-### High Priority
+## High Priority
 
 * human-readable `iat`
 * human-readable `exp`

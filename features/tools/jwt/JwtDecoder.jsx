@@ -10,7 +10,6 @@ import ToolError from "@/features/tools/shared/ToolError";
 import ToolOutput from "@/features/tools/shared/ToolOutput";
 
 import { parseJwt } from "@/lib/validators/jwt";
-import { decodeJwt } from "@/lib/encoding/jwt";
 import { INPUT_LIMITS } from "@/lib/constants";
 import { formatJson } from "@/lib/formatting/json";
 
@@ -43,7 +42,7 @@ export default function JwtDecoderPage() {
 			return;
 		}
 
-		const decoded = decodeJwt(result.data);
+		const decoded = result.data;
 
 		const formattedOutput = [
 			"Header",
@@ -92,7 +91,6 @@ export default function JwtDecoderPage() {
 			category="Encoding"
 		>
 			<ToolInput
-				// label="JWT"
 				value={input}
 				onChange={(value) => {
 					setInput(value);

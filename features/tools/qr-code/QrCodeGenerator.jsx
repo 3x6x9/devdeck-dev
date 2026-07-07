@@ -53,7 +53,8 @@ export default function QrCodeGenerator() {
 			});
 
 			setQr(dataUrl);
-		} catch {
+		} catch (err) {
+			console.error("QR generation failed:", err);
 			setError("Failed to generate QR code.");
 		} finally {
 			setLoading(false);
@@ -103,7 +104,8 @@ export default function QrCodeGenerator() {
 					actions={[
 						{
 							label: loading ? "Generating..." : "Generate",
-							onClick: generateQR
+							onClick: generateQR,
+							disabled: loading ?? true
 						}, {
 							label: "Clear",
 							icon: Trash2,

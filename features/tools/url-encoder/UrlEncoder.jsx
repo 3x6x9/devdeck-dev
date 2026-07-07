@@ -32,6 +32,7 @@ export default function UrlEncoder() {
 			setError(
 				`Input cannot exceed ${INPUT_LIMITS.DEFAULT.toLocaleString()} characters.`
 			);
+			setOutput("");
 			return true;
 		}
 		return false;

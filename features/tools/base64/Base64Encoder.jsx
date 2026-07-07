@@ -39,6 +39,7 @@ export default function Base64Encoder() {
 			setError(
 				`Input cannot exceed ${INPUT_LIMITS.BASE64.toLocaleString()} characters.`
 			);
+			setOutput("");
 			return true;
 		}
 		return false;

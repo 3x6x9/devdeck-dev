@@ -36,6 +36,7 @@ export default function JsonFormatter() {
 			setError(
 				`Input cannot exceed ${INPUT_LIMITS.JSON.toLocaleString()} characters.`
 			);
+			setOutput("");
 			return true;
 		}
 
