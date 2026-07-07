@@ -1,13 +1,13 @@
 # 📌 DevDeck Session Memory
 
-Last Updated:
-2026-07-06
+**Last Updated:**
+2026-07-07
 
 ---
 
 # 🚀 Project State Summary
 
-DevDeck is now a **multi-tool developer platform** built with:
+DevDeck is evolving into a **multi-tool developer platform** built with:
 
 * Next.js 16 (App Router)
 * React 19
@@ -17,31 +17,134 @@ DevDeck is now a **multi-tool developer platform** built with:
 * Zod
 * qrcode
 * next-themes
-* next/font (Inter + JetBrains Mono decision pending integration)
+* next/font
 
-Deployed target: Vercel Hobby
+Deployment target:
+
+* Vercel Hobby
 
 ---
 
 # 🧱 Architecture Status
 
-## Core System (COMPLETED)
+## Core System (STABLE)
 
-Stable foundation established for:
+The platform architecture is now considered stable.
+
+Established principles:
 
 * feature-first architecture
-* tool registry-driven system
-* shared layout system
-* strict separation of logic vs UI
+* App Router
+* Tool Registry as the single source of truth
+* shared ToolLayout
+* shared tool UI components
+* strict separation of:
+
+  * UI
+  * validation
+  * transformation
+  * formatting
+* reusable library layers
+
+The focus has shifted from architecture creation to architecture consistency.
 
 ---
 
-## Tool Registry (SOURCE OF TRUTH)
+# 📁 Overall Project Structure
+
+```text
+app/
+  page.js
+  tools/
+    <tool>/
+      page.js
+
+features/
+  dashboard/
+    ToolCard.jsx
+
+  tools/
+    ToolLayout.jsx
+
+    shared/
+      ToolInput.jsx
+      ToolActions.jsx
+      ToolError.jsx
+      ToolOutput.jsx
+
+    qr-code/
+    unix-time/
+    url-encoder/
+    base64/
+    json-formatter/
+    jwt/
+
+lib/
+  constants.js
+
+  encoding/
+  formatting/
+  validators/
+  schemas/
+
+data/
+  tools.js
+```
+
+---
+
+# 📄 Route Pattern (NEW STANDARD)
+
+Every tool route now follows the same structure.
+
+Example:
+
+```text
+app/tools/jwt-decoder/page.js
+```
+
+Contains only:
+
+* metadata
+* server component
+* renders feature component
+
+Example:
+
+```jsx
+import JwtDecoder from "@/features/tools/jwt/JwtDecoder";
+
+export const metadata = {
+  title: "...",
+  description: "...",
+};
+
+export default function Page() {
+  return <JwtDecoder />;
+}
+```
+
+**No client logic belongs inside `page.js`.**
+
+All interactive logic lives inside:
+
+```text
+features/tools/<tool>/<Tool>.jsx
+```
+
+This pattern should now be considered the project standard.
+
+---
+
+# 🧰 Tool Registry
 
 Location:
-`data/tools.js`
 
-Single source of truth for all tools.
+```text
+data/tools.js
+```
+
+Remains the single source of truth.
 
 Stores:
 
@@ -53,465 +156,577 @@ Stores:
 * accent
 * tags
 * featured
-* icon (Lucide React preferred)
+* icon
 
 ---
 
-## Dashboard System (v1 COMPLETE)
-
-Location:
-`app/page.js`
-
-Features:
-
-* tool grid rendering from registry
-* featured tools section
-* category-ready structure (pre-Dashboard v2 refactor)
-* hover interactions
-* navigation to tool routes
+# 🧰 Implemented Tools
 
 ---
 
-## Feature Structure (ESTABLISHED)
+## ✅ QR Code Generator (Tier 3)
+
+Route:
 
 ```text
-features/
-  dashboard/
-    ToolCard.jsx
+/tools/qr-code
+```
 
-  tools/
-    ToolLayout.jsx
-    shared/
-      ToolInput.jsx
-      ToolActions.jsx
-      ToolError.jsx
-      ToolOutput.jsx
+Status:
+
+Complete
+
+Validation:
+
+```text
+lib/schemas/qrCodeSchema.js
+```
+
+Uses Zod.
+
+---
+
+## ✅ Unix Time Converter (Tier 2)
+
+Route:
+
+```text
+/tools/unix-time
+```
+
+Validation:
+
+```text
+lib/validators/unixTime.js
 ```
 
 ---
 
-## Tool Layout System (v1 COMPLETE)
-
-Location:
-`features/tools/ToolLayout.jsx`
-
-Features:
-
-* shared layout wrapper for all tools
-* back navigation to dashboard
-* category display support
-* consistent spacing + header structure
-* theme-aware UI foundation
-
----
-
-# 🧰 Tools Implemented
-
----
-
-## 1. QR Code Generator (TIER 3 — COMPLETE)
+## ✅ URL Encoder (Tier 1)
 
 Route:
-`/tools/qr-code`
 
-Features:
+```text
+/tools/url-encoder
+```
 
-* text/URL input
-* QR generation via `qrcode`
-* PNG download
-* loading states
-* SaaS-style UI
-
-### Architecture
-
-* Zod schema extracted to:
-  `lib/schemas/qrCodeSchema.js`
-
-✔ Tier 3 validation correctly applied
+Raw input tool.
 
 ---
 
-## 2. Unix Time Converter (TIER 2 — COMPLETE)
+## ✅ Base64 Encoder (Tier 2)
 
 Route:
-`/tools/unix-time`
 
-Features:
-
-* Unix timestamp → readable date
-* ISO output
-* simple UX
-
-### Validation
-
-`lib/validators/unixTime.js`
-
-* `isValidUnixInput`
-* `parseUnixTimestamp`
-
-✔ Tier 2 functional validation only (no Zod)
-
----
-
-## 3. URL Encoder (TIER 1 — COMPLETE)
-
-Route:
-`/tools/url-encoder`
-
-Features:
-
-* encode / decode URL strings
-* copy output with state feedback
-* clear input/output
-* maxLength enforcement
-* shared UI components adopted
-
-✔ Tier 1 (raw input tool, no validation layer)
-
----
-
-## 4. Base64 Encoder (TIER 2 — COMPLETE)
-
-Route:
-`/tools/base64`
-
-Features:
-
-* encode / decode Base64
-* UTF-8 safe handling
-* copy + clear actions
-* error handling for invalid input
-
-### Architecture
-
-Encoding:
-
-* `lib/encoding/base64.js`
+```text
+/tools/base64
+```
 
 Validation:
 
-* `lib/validators/base64.js`
+```text
+lib/validators/base64.js
+```
 
-✔ Tier 2 functional validation system
+Transformation:
+
+```text
+lib/encoding/base64.js
+```
 
 ---
 
-## 5. JSON Formatter (TIER 2 — COMPLETE)
+## ✅ JSON Formatter (Tier 2)
 
 Route:
-`/tools/json-formatter`
 
-Features:
+```text
+/tools/json-formatter
+```
 
-* format JSON (pretty print)
-* minify JSON
-* copy output with state feedback
-* clear input/output
-* character limit display
-* error handling via parse validation
-* monospace UI for structured data
+Architecture:
 
-### Architecture
+Validation
 
-Formatting:
+```text
+lib/validators/json.js
+```
 
-* `lib/formatting/json.js`
+Formatting
 
-  * `formatJson(data)`
-  * `minifyJson(data)`
-  * optimized to parse ONCE (performance refactor)
+```text
+lib/formatting/json.js
+```
 
-Validation:
+Important optimization:
 
-* `lib/validators/json.js`
+* JSON parsed only once
+* formatting operates on validated object
 
-  * `parseJson(input)`
-  * returns structured `{ success, data, error }`
-
-✔ Fully aligned with Tier 2 pipeline:
-Input → parse once → transform object → output string
+This architecture is now considered the Tier 2 reference implementation.
 
 ---
 
-# 🧠 VALIDATION ARCHITECTURE (FINALIZED SYSTEM)
+## ✅ JWT Decoder (Tier 2)
 
-## 🟢 Tier 1 — RAW INPUT (NO VALIDATION)
+**NEW**
 
-Used for free-form text tools.
+Route:
+
+```text
+/tools/jwt-decoder
+```
+
+Architecture:
+
+Validation
+
+```text
+lib/validators/jwt.js
+```
+
+Transformation
+
+```text
+lib/encoding/jwt.js
+```
+
+Current Features:
+
+* JWT validation
+* Base64URL decoding
+* Header decoding
+* Payload decoding
+* Signature display
+* formatted JSON output
+* copy support
+* clear action
+* keyboard shortcut support
+* shared UI components
+* monospace output
+
+Pipeline:
+
+```text
+Input
+   ↓
+parseJwt()
+   ↓
+decodeJwt()
+   ↓
+ToolOutput
+```
+
+Current Output:
+
+```text
+Header
+------
+{ ... }
+
+Payload
+-------
+{ ... }
+
+Signature
+---------
+xxxxxxxxxxxxxxxx
+```
+
+JWT Decoder is considered complete for v1.
+
+---
+
+# 🧠 JWT Decoder Roadmap (Future Enhancements)
+
+Do **NOT** implement immediately.
+
+Potential v2 improvements:
+
+### High Priority
+
+* human-readable `iat`
+* human-readable `exp`
+* human-readable `nbf`
+
+Example:
+
+```json
+{
+  "exp": 1750000000,
+  "expReadable": "2025-06-15T08:30:00Z"
+}
+```
+
+---
+
+Display token status:
+
+* Valid
+* Expired
+* Expires in X minutes
+
+---
+
+Recognize common claims:
+
+* iss
+* sub
+* aud
+* exp
+* nbf
+* iat
+* jti
+
+---
+
+Display algorithm badge
+
+Example:
+
+```text
+HS256
+```
+
+or
+
+```text
+RS256
+```
+
+---
+
+Possible future redesign:
+
+Instead of one text block:
+
+```text
+Header
+Payload
+Signature
+```
+
+Render dedicated cards/sections.
+
+---
+
+Not planned for the decoder:
+
+* JWT signing
+* JWT generation
+* Signature verification
+* PEM parsing
+* JWK support
+
+Those belong in separate future tools.
+
+---
+
+# 🧠 Validation Architecture (FINAL)
+
+## 🟢 Tier 1
+
+Raw input
+
+No validation
 
 Examples:
 
 * URL Encoder
-* simple text utilities
-* case converters
+* UUID Generator
 
 Rules:
 
+* optional maxLength
+* no validators
 * no Zod
-* no parsing validation
-* optional maxLength only
 
 ---
 
-## 🟡 Tier 2 — FUNCTIONAL VALIDATION
+## 🟡 Tier 2
 
-Used for string-based structured formats.
+Functional validation
 
 Examples:
 
-* Base64
-* Unix timestamps
 * JSON Formatter
-* future: JWT, XML, etc.
+* Base64
+* Unix Time
+* JWT Decoder
+* URL Parser
+* Hash Generator
+* HTML Entity Decoder
 
 Rules:
 
-* `lib/validators/*`
-* try/catch parsing allowed
-* NO Zod
-* transform AFTER validation
+* validators/
+* parsing
+* try/catch
+* structured return
+* transformation happens afterwards
 
 ---
 
-## 🔵 Tier 3 — STRUCTURED VALIDATION (ZOD ZONE)
+## 🔵 Tier 3
 
-Used for structured multi-field inputs.
+Structured validation
 
 Examples:
 
 * QR Code Generator
-* multi-input forms
-* config-driven tools
 
 Rules:
 
-* schemas in `lib/schemas/*`
-* strict validation only
-* UI never contains schema logic
+* Zod
+* schemas/
+* no schema logic inside UI
 
 ---
 
-# 📁 LIB ARCHITECTURE (FINAL STATE)
+# 📁 Library Structure
 
-## Encoding Layer
-
-```text
-lib/encoding/
-  base64.js
-```
-
-Pure transformation only.
-
----
-
-## Validators Layer (Tier 2)
+Current:
 
 ```text
-lib/validators/
+lib/
+
+constants.js
+
+encoding/
   base64.js
+  jwt.js
+
+formatting/
+  json.js
+
+validators/
+  base64.js
+  json.js
+  jwt.js
   unixTime.js
-  json.js
-```
 
-Responsibilities:
-
-* parsing validation
-* format checking
-* structured return objects
-
----
-
-## Formatting Layer
-
-```text
-lib/formatting/
-  json.js
-```
-
-Responsibilities:
-
-* pure transformations
-* no parsing logic
-* operates on validated objects only
-
----
-
-## Schemas Layer (Tier 3)
-
-```text
-lib/schemas/
+schemas/
   qrCodeSchema.js
 ```
 
-Zod-only structured validation.
+Responsibilities
+
+encoding/
+
+* pure transformations
+
+formatting/
+
+* formatting only
+
+validators/
+
+* parsing
+* validation
+* structured return
+
+schemas/
+
+* Zod only
 
 ---
 
-## Constants Layer
+# ⌨️ Keyboard Shortcut Standard (NEW)
 
-```js
-lib/constants.js
+Shared `ToolInput` now supports:
+
+```jsx
+onKeyDown
 ```
 
-Includes:
+Every interactive tool can opt into keyboard shortcuts.
+
+Current standard:
 
 ```text
-DEFAULT: 1000,
-JSON: 10000,
-BASE64: 5000,
-JWT: 10000,
-REGEX: 5000,
-QR_CODE: 2000,
-UNIX_TIME: 15
+Ctrl + Enter
 ```
 
----
+or
 
-# 🌗 Theme System (IMPLEMENTED)
-
-## Stack
-
-* next-themes
-* Tailwind v4 CSS variables (`@theme inline`)
-* next/font
-
----
-
-## Fonts
-
-* Inter → UI font (`--font-inter`)
-* JetBrains Mono → code/data font (`--font-mono`)
-
-Font system is correctly injected via:
-
-```jsx
-<html className={`${inter.variable} ${jetBrainsMono.variable}`}>
+```text
+⌘ + Enter
 ```
 
----
+Executes the primary tool action.
 
-## Theme Styling
+Future consideration:
 
-* dark/light/system supported
-* accent glow system implemented
-* Tailwind alpha blending (`/30`, `/40`)
-* ToolCard fully theme-aware
-
----
-
-# 🎨 UI SYSTEM STATUS
-
-## Shared Tool Components (NEW — MAJOR MILESTONE)
-
-Now externalized:
-
-* `ToolInput`
-* `ToolActions`
-* `ToolError`
-* `ToolOutput`
-
-### Result:
-
-All tools now follow consistent structure:
-
-```jsx
-<ToolInput />
-<ToolActions />
-<ToolError />
-<ToolOutput />
+```text
+Escape
 ```
 
-### Benefits:
-
-* eliminates duplicated UI logic
-* consistent UX across tools
-* centralized future styling upgrades
-* faster tool creation velocity
+may clear the tool.
 
 ---
 
-## Tool Card System
+# 🎨 Shared UI System
 
-* SaaS-style UI (Linear / Vercel inspired)
-* hover lift interactions
-* accent glow system
-* category-ready layout
+Shared components:
 
----
+```text
+ToolInput
+ToolActions
+ToolError
+ToolOutput
+```
 
-# ⚙️ CURRENT UX STATE
+All new tools must use these.
 
-## Working Well
-
-* dashboard stable
-* tool consistency significantly improved
-* shared UI system introduced (major milestone)
-* JSON Formatter refactor validated abstraction
-* theme system stable
-* font system structurally correct (JetBrains Mono decision pending final UX confirmation)
+No duplicated UI.
 
 ---
 
-## Remaining UX Work
+# ⚙️ Current UX State
 
-* Dashboard v2 (category grouping + filtering)
-* search system (global tool search)
-* badge system refinement
-* possible ToolShell layout abstraction (future)
+Working well:
 
----
+* shared UI consistency
+* route consistency
+* Tier architecture
+* JWT Decoder architecture
+* keyboard shortcuts
+* ToolLayout
+* registry-driven dashboard
 
-# 🧭 CURRENT DEVELOPMENT PHASE
+Future refactors:
 
-👉 **Platform Architecture Refinement Phase**
+* extract clipboard hook
+* improve ToolOutput for sectioned rendering
+* Dashboard v2
+* search
+* category grouping
+* badges
 
-Focus:
+Clipboard extraction idea:
 
-* standardization over feature expansion
-* shared abstraction validation
-* UX consistency across tools
-* preparing system for 10–20+ tools
+```text
+hooks/
+  useClipboard.js
+```
 
----
-
-# 🎯 CURRENT TASK PRIORITY
-
-Before Dashboard v2:
-
-Must ensure:
-
-* Tier system consistency across all tools
-* shared UI components used everywhere
-* no inline duplicated UI blocks
-* validation strictly separated by tier
-* formatting logic isolated (no parsing in formatters)
-* ToolLayout used universally
+Not a current priority.
 
 ---
 
-# 🚀 NEXT FEATURE PATH
+# 🎯 Current Development Phase
 
-## Recommended next tools
+Platform expansion.
 
-### Encoding expansion
+Architecture is considered stable.
 
-* HTML Entities Encoder/Decoder
-* URL Parser Tool (Tier 2)
+Priority is now:
 
-### Developer utilities
+* build more tools
+* keep architecture consistent
+* avoid unnecessary refactors
 
-* UUID Generator (Tier 1)
-* Hash Generator (Tier 2)
-* JWT Decoder (Tier 2 candidate)
-* Cron Parser (Tier 2 strong fit)
+---
+
+# 🚀 Recommended Next Tools
+
+Priority order:
+
+## 1. Hash Generator (Recommended Next)
+
+Tier:
+
+Tier 2
+
+Suggested algorithms:
+
+* MD5
+* SHA-1
+* SHA-256
+* SHA-384
+* SHA-512
+
+Implementation:
+
+Prefer Web Crypto API where available.
+
+Architecture:
+
+```text
+validators/hash.js
+encoding/hash.js
+```
+
+Shared UI.
+
+---
+
+## 2. UUID Generator
+
+Tier:
+
+Tier 1
+
+Features:
+
+* UUID v4
+* generate multiple
+* copy
+* regenerate
+* clear
+
+Very quick implementation.
+
+---
+
+## 3. HTML Entity Encoder / Decoder
+
+Tier 2
+
+---
+
+## 4. URL Parser
+
+Tier 2
+
+Possible output:
+
+* protocol
+* hostname
+* pathname
+* port
+* search params
+* hash
+
+---
+
+## 5. Cron Parser
+
+Tier 2
+
+Longer-term utility.
+
+---
+
+# 📌 Development Rules
+
+Continue following these standards:
+
+* feature-first architecture
+* page.js is server-only
+* client logic belongs in feature component
+* Tool Registry is source of truth
+* ToolLayout everywhere
+* shared UI everywhere
+* validation separated from transformation
+* no duplicated UI
+* no parsing inside formatting
+* maintain Tier architecture
+* keyboard shortcuts for action-based tools
 
 ---
 
 # 📌 RESTART PROMPT (CRITICAL)
-
-Use this to continue exactly from here:
-
----
 
 You are continuing the DevDeck project.
 
@@ -521,38 +736,831 @@ DevDeck is a Next.js 16 application using:
 * JavaScript
 * Tailwind CSS v4
 * shadcn/ui
-* Zod
 * next-themes
+* Zod
 
 Architecture:
 
-* Feature-first structure
-* Tool Registry in `data/tools.js`
-* ToolLayout system for all tools
-* Shared UI components:
+* feature-first
+* Tool Registry (`data/tools.js`)
+* ToolLayout
+* shared UI components
+* page.js is a server component
+* all client logic lives inside feature components
+* strict Tier 1 / Tier 2 / Tier 3 validation architecture
 
-  * ToolInput
-  * ToolActions
-  * ToolError
-  * ToolOutput
-* Fully theme-aware UI (dark/light/system)
-* Strict 3-tier validation system:
+Current completed tools:
 
-  * Tier 1: raw input
-  * Tier 2: functional validation (validators/)
-  * Tier 3: structured validation (Zod schemas)
+* QR Code Generator
+* Unix Time Converter
+* URL Encoder
+* Base64 Encoder
+* JSON Formatter
+* JWT Decoder
 
-Current state:
+Recent additions:
 
-* QR Code Generator refactored (Tier 3)
-* Unix Time Converter refactored (Tier 2)
-* URL Encoder implemented (Tier 1)
-* Base64 Encoder implemented (Tier 2)
-* JSON Formatter implemented (Tier 2, optimized single-parse architecture)
-* Shared tool UI components fully extracted and adopted across tools
-* Font system: Inter + JetBrains Mono (final UI decision pending polish)
+* JWT Decoder implemented using:
 
-Next step:
-Continue building new tools (preferably JSON-related or encoding utilities next) while maintaining strict adherence to the Tier system and shared UI architecture.
+  * `lib/validators/jwt.js`
+  * `lib/encoding/jwt.js`
+* `ToolInput` now supports `onKeyDown`
+* Ctrl/⌘ + Enter executes the primary action
+* Route pattern standardized (`page.js` renders feature component only)
+
+Current focus:
+
+Expand DevDeck with additional developer utilities while preserving the established architecture and consistency.
+
+Recommended next tool:
+
+1. Hash Generator (Tier 2)
+
+Followed by:
+
+2. UUID Generator (Tier 1)
+
+Continue using the shared UI system and maintain strict separation between validation, transformation, formatting, and presentation.
+# 📌 DevDeck Session Memory
+
+**Last Updated:**
+2026-07-07
 
 ---
+
+# 🚀 Project State Summary
+
+DevDeck is evolving into a **multi-tool developer platform** built with:
+
+* Next.js 16 (App Router)
+* React 19
+* JavaScript (no TypeScript)
+* Tailwind CSS v4 (CSS-first theming via `@theme inline`)
+* shadcn/ui
+* Zod
+* qrcode
+* next-themes
+* next/font
+
+Deployment target:
+
+* Vercel Hobby
+
+---
+
+# 🧱 Architecture Status
+
+## Core System (STABLE)
+
+The platform architecture is now considered stable.
+
+Established principles:
+
+* feature-first architecture
+* App Router
+* Tool Registry as the single source of truth
+* shared ToolLayout
+* shared tool UI components
+* strict separation of:
+
+  * UI
+  * validation
+  * transformation
+  * formatting
+* reusable library layers
+
+The focus has shifted from architecture creation to architecture consistency.
+
+---
+
+# 📁 Overall Project Structure
+
+```text
+app/
+  page.js
+  tools/
+    <tool>/
+      page.js
+
+features/
+  dashboard/
+    ToolCard.jsx
+
+  tools/
+    ToolLayout.jsx
+
+    shared/
+      ToolInput.jsx
+      ToolActions.jsx
+      ToolError.jsx
+      ToolOutput.jsx
+
+    qr-code/
+    unix-time/
+    url-encoder/
+    base64/
+    json-formatter/
+    jwt/
+
+lib/
+  constants.js
+
+  encoding/
+  formatting/
+  validators/
+  schemas/
+
+data/
+  tools.js
+```
+
+---
+
+# 📄 Route Pattern (NEW STANDARD)
+
+Every tool route now follows the same structure.
+
+Example:
+
+```text
+app/tools/jwt-decoder/page.js
+```
+
+Contains only:
+
+* metadata
+* server component
+* renders feature component
+
+Example:
+
+```jsx
+import JwtDecoder from "@/features/tools/jwt/JwtDecoder";
+
+export const metadata = {
+  title: "...",
+  description: "...",
+};
+
+export default function Page() {
+  return <JwtDecoder />;
+}
+```
+
+**No client logic belongs inside `page.js`.**
+
+All interactive logic lives inside:
+
+```text
+features/tools/<tool>/<Tool>.jsx
+```
+
+This pattern should now be considered the project standard.
+
+---
+
+# 🧰 Tool Registry
+
+Location:
+
+```text
+data/tools.js
+```
+
+Remains the single source of truth.
+
+Stores:
+
+* id
+* title
+* description
+* href
+* category
+* accent
+* tags
+* featured
+* icon
+
+---
+
+# 🧰 Implemented Tools
+
+---
+
+## ✅ QR Code Generator (Tier 3)
+
+Route:
+
+```text
+/tools/qr-code
+```
+
+Status:
+
+Complete
+
+Validation:
+
+```text
+lib/schemas/qrCodeSchema.js
+```
+
+Uses Zod.
+
+---
+
+## ✅ Unix Time Converter (Tier 2)
+
+Route:
+
+```text
+/tools/unix-time
+```
+
+Validation:
+
+```text
+lib/validators/unixTime.js
+```
+
+---
+
+## ✅ URL Encoder (Tier 1)
+
+Route:
+
+```text
+/tools/url-encoder
+```
+
+Raw input tool.
+
+---
+
+## ✅ Base64 Encoder (Tier 2)
+
+Route:
+
+```text
+/tools/base64
+```
+
+Validation:
+
+```text
+lib/validators/base64.js
+```
+
+Transformation:
+
+```text
+lib/encoding/base64.js
+```
+
+---
+
+## ✅ JSON Formatter (Tier 2)
+
+Route:
+
+```text
+/tools/json-formatter
+```
+
+Architecture:
+
+Validation
+
+```text
+lib/validators/json.js
+```
+
+Formatting
+
+```text
+lib/formatting/json.js
+```
+
+Important optimization:
+
+* JSON parsed only once
+* formatting operates on validated object
+
+This architecture is now considered the Tier 2 reference implementation.
+
+---
+
+## ✅ JWT Decoder (Tier 2)
+
+**NEW**
+
+Route:
+
+```text
+/tools/jwt-decoder
+```
+
+Architecture:
+
+Validation
+
+```text
+lib/validators/jwt.js
+```
+
+Transformation
+
+```text
+lib/encoding/jwt.js
+```
+
+Current Features:
+
+* JWT validation
+* Base64URL decoding
+* Header decoding
+* Payload decoding
+* Signature display
+* formatted JSON output
+* copy support
+* clear action
+* keyboard shortcut support
+* shared UI components
+* monospace output
+
+Pipeline:
+
+```text
+Input
+   ↓
+parseJwt()
+   ↓
+decodeJwt()
+   ↓
+ToolOutput
+```
+
+Current Output:
+
+```text
+Header
+------
+{ ... }
+
+Payload
+-------
+{ ... }
+
+Signature
+---------
+xxxxxxxxxxxxxxxx
+```
+
+JWT Decoder is considered complete for v1.
+
+---
+
+# 🧠 JWT Decoder Roadmap (Future Enhancements)
+
+Do **NOT** implement immediately.
+
+Potential v2 improvements:
+
+### High Priority
+
+* human-readable `iat`
+* human-readable `exp`
+* human-readable `nbf`
+
+Example:
+
+```json
+{
+  "exp": 1750000000,
+  "expReadable": "2025-06-15T08:30:00Z"
+}
+```
+
+---
+
+Display token status:
+
+* Valid
+* Expired
+* Expires in X minutes
+
+---
+
+Recognize common claims:
+
+* iss
+* sub
+* aud
+* exp
+* nbf
+* iat
+* jti
+
+---
+
+Display algorithm badge
+
+Example:
+
+```text
+HS256
+```
+
+or
+
+```text
+RS256
+```
+
+---
+
+Possible future redesign:
+
+Instead of one text block:
+
+```text
+Header
+Payload
+Signature
+```
+
+Render dedicated cards/sections.
+
+---
+
+Not planned for the decoder:
+
+* JWT signing
+* JWT generation
+* Signature verification
+* PEM parsing
+* JWK support
+
+Those belong in separate future tools.
+
+---
+
+# 🧠 Validation Architecture (FINAL)
+
+## 🟢 Tier 1
+
+Raw input
+
+No validation
+
+Examples:
+
+* URL Encoder
+* UUID Generator
+
+Rules:
+
+* optional maxLength
+* no validators
+* no Zod
+
+---
+
+## 🟡 Tier 2
+
+Functional validation
+
+Examples:
+
+* JSON Formatter
+* Base64
+* Unix Time
+* JWT Decoder
+* URL Parser
+* Hash Generator
+* HTML Entity Decoder
+
+Rules:
+
+* validators/
+* parsing
+* try/catch
+* structured return
+* transformation happens afterwards
+
+---
+
+## 🔵 Tier 3
+
+Structured validation
+
+Examples:
+
+* QR Code Generator
+
+Rules:
+
+* Zod
+* schemas/
+* no schema logic inside UI
+
+---
+
+# 📁 Library Structure
+
+Current:
+
+```text
+lib/
+
+constants.js
+
+encoding/
+  base64.js
+  jwt.js
+
+formatting/
+  json.js
+
+validators/
+  base64.js
+  json.js
+  jwt.js
+  unixTime.js
+
+schemas/
+  qrCodeSchema.js
+```
+
+Responsibilities
+
+encoding/
+
+* pure transformations
+
+formatting/
+
+* formatting only
+
+validators/
+
+* parsing
+* validation
+* structured return
+
+schemas/
+
+* Zod only
+
+---
+
+# ⌨️ Keyboard Shortcut Standard (NEW)
+
+Shared `ToolInput` now supports:
+
+```jsx
+onKeyDown
+```
+
+Every interactive tool can opt into keyboard shortcuts.
+
+Current standard:
+
+```text
+Ctrl + Enter
+```
+
+or
+
+```text
+⌘ + Enter
+```
+
+Executes the primary tool action.
+
+Future consideration:
+
+```text
+Escape
+```
+
+may clear the tool.
+
+---
+
+# 🎨 Shared UI System
+
+Shared components:
+
+```text
+ToolInput
+ToolActions
+ToolError
+ToolOutput
+```
+
+All new tools must use these.
+
+No duplicated UI.
+
+---
+
+# ⚙️ Current UX State
+
+Working well:
+
+* shared UI consistency
+* route consistency
+* Tier architecture
+* JWT Decoder architecture
+* keyboard shortcuts
+* ToolLayout
+* registry-driven dashboard
+
+Future refactors:
+
+* extract clipboard hook
+* improve ToolOutput for sectioned rendering
+* Dashboard v2
+* search
+* category grouping
+* badges
+
+Clipboard extraction idea:
+
+```text
+hooks/
+  useClipboard.js
+```
+
+Not a current priority.
+
+---
+
+# 🎯 Current Development Phase
+
+Platform expansion.
+
+Architecture is considered stable.
+
+Priority is now:
+
+* build more tools
+* keep architecture consistent
+* avoid unnecessary refactors
+
+---
+
+# 🚀 Recommended Next Tools
+
+Priority order:
+
+## 1. Hash Generator (Recommended Next)
+
+Tier:
+
+Tier 2
+
+Suggested algorithms:
+
+* MD5
+* SHA-1
+* SHA-256
+* SHA-384
+* SHA-512
+
+Implementation:
+
+Prefer Web Crypto API where available.
+
+Architecture:
+
+```text
+validators/hash.js
+encoding/hash.js
+```
+
+Shared UI.
+
+---
+
+## 2. UUID Generator
+
+Tier:
+
+Tier 1
+
+Features:
+
+* UUID v4
+* generate multiple
+* copy
+* regenerate
+* clear
+
+Very quick implementation.
+
+---
+
+## 3. HTML Entity Encoder / Decoder
+
+Tier 2
+
+---
+
+## 4. URL Parser
+
+Tier 2
+
+Possible output:
+
+* protocol
+* hostname
+* pathname
+* port
+* search params
+* hash
+
+---
+
+## 5. Cron Parser
+
+Tier 2
+
+Longer-term utility.
+
+---
+
+# 📌 Development Rules
+
+Continue following these standards:
+
+* feature-first architecture
+* page.js is server-only
+* client logic belongs in feature component
+* Tool Registry is source of truth
+* ToolLayout everywhere
+* shared UI everywhere
+* validation separated from transformation
+* no duplicated UI
+* no parsing inside formatting
+* maintain Tier architecture
+* keyboard shortcuts for action-based tools
+
+---
+
+# 📌 RESTART PROMPT (CRITICAL)
+
+You are continuing the DevDeck project.
+
+DevDeck is a Next.js 16 application using:
+
+* React 19
+* JavaScript
+* Tailwind CSS v4
+* shadcn/ui
+* next-themes
+* Zod
+
+Architecture:
+
+* feature-first
+* Tool Registry (`data/tools.js`)
+* ToolLayout
+* shared UI components
+* page.js is a server component
+* all client logic lives inside feature components
+* strict Tier 1 / Tier 2 / Tier 3 validation architecture
+
+Current completed tools:
+
+* QR Code Generator
+* Unix Time Converter
+* URL Encoder
+* Base64 Encoder
+* JSON Formatter
+* JWT Decoder
+
+Recent additions:
+
+* JWT Decoder implemented using:
+
+  * `lib/validators/jwt.js`
+  * `lib/encoding/jwt.js`
+* `ToolInput` now supports `onKeyDown`
+* Ctrl/⌘ + Enter executes the primary action
+* Route pattern standardized (`page.js` renders feature component only)
+
+Current focus:
+
+Expand DevDeck with additional developer utilities while preserving the established architecture and consistency.
+
+Recommended next tool:
+
+1. Hash Generator (Tier 2)
+
+Followed by:
+
+2. UUID Generator (Tier 1)
+
+Continue using the shared UI system and maintain strict separation between validation, transformation, formatting, and presentation.

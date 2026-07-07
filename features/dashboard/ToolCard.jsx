@@ -6,7 +6,8 @@ const ACCENT_GLOW_CLASSES = {
 	cyan: "bg-cyan-400/30 dark:bg-cyan-500",
 	slate: "bg-slate-400/30 dark:bg-slate-500",
 	orange: "bg-orange-400/30 dark:bg-orange-500",
-	red: "bg-red-400/30 dark:bg-red-500"
+	red: "bg-red-400/30 dark:bg-red-500",
+	purple: "bg-purple-400/30 dark:bg-purple-500"
 };
 
 export default function ToolCard({ tool }) {

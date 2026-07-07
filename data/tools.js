@@ -1,6 +1,6 @@
 // data/tools.js
 
-import { QrCode, Clock3, CodeXml, Binary, Braces } from "lucide-react";
+import { QrCode, Clock3, CodeXml, Binary, Braces, KeyRound } from "lucide-react";
 
 /**
  * DevDeck Tool Registry
@@ -88,6 +88,18 @@ export const tools = [
 		featured: true,
 		tags: ["json", "formatter", "validator"],
 		icon: Braces,
+		status: "available"
+	},
+	{
+		id: "jwt-decoder",
+		title: "JWT Decoder",
+		description: "Decode JWT headers and payloads instantly.",
+		href: "/tools/jwt-decoder",
+		category: "Encoding",
+		accent: "purple",
+		featured: false,
+		tags: ["jwt", "token", "json", "auth"],
+		icon: KeyRound,
 		status: "available"
 	}
 ];
