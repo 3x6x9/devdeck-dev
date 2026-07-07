@@ -97,7 +97,7 @@ export const tools = [
 		href: "/tools/jwt-decoder",
 		category: "Encoding",
 		accent: "purple",
-		featured: false,
+		featured: true,
 		tags: ["jwt", "token", "json", "auth"],
 		icon: KeyRound,
 		status: "available"

@@ -28,6 +28,7 @@ export default function ToolCard({ tool }) {
 				"dark:bg-zinc-900/40 dark:border-zinc-800 dark:hover:bg-zinc-900 dark:hover:shadow-lg dark:hover:shadow-black/40",
 				!isAvailable && "pointer-events-none opacity-60"
 			)}
+			role="link"
 		>
 			{/* Accent glow */}
 			<div

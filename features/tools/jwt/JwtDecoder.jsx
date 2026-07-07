@@ -103,6 +103,7 @@ export default function JwtDecoderPage() {
 				onKeyDown={handleKeyDown}
 				placeholder="Paste your JWT here..."
 				maxLength={INPUT_LIMITS.JWT}
+				extraText={true}
 			/>
 
 			<ToolActions

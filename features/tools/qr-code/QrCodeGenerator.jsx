@@ -33,6 +33,7 @@ export default function QrCodeGenerator() {
 	};
 
 	async function generateQR() {
+		if (loading) return;
 		setError("");
 		setQr(null);
 
