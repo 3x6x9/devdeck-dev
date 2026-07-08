@@ -17,7 +17,7 @@
 - [x] JSON Formatter
 - [x] Base64 Encoder / Decoder
 - [x] URL Encoder
-- [ ] Hash Generator
+- [x] Hash Generator
 - [ ] Favorites
 - [ ] Command Palette
 - [ ] Keyboard Shortcuts

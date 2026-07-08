@@ -1,4 +1,4 @@
-import JwtDecoder from "@/features/tools/jwt/JwtDecoder";
+import JwtDecoder from "@/features/tools/jwt-decoder/JwtDecoder";
 
 export const metadata = {
 	title: "JWT Decoder",

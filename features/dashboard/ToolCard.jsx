@@ -7,7 +7,8 @@ const ACCENT_GLOW_CLASSES = {
 	slate: "bg-slate-400/30 dark:bg-slate-500",
 	orange: "bg-orange-400/30 dark:bg-orange-500",
 	red: "bg-red-400/30 dark:bg-red-500",
-	purple: "bg-purple-400/30 dark:bg-purple-500"
+	purple: "bg-purple-400/30 dark:bg-purple-500",
+	yellow: "bg-yellow-400/30 dark:bg-yellow-500"
 };
 
 export default function ToolCard({ tool }) {
@@ -51,7 +52,7 @@ export default function ToolCard({ tool }) {
 				</p>
 
 				<div className="mt-4 text-sm text-foreground transition-all group-hover:text-foreground">
-					Open tool →
+					{isAvailable ? "Open tool →" : "Coming soon"}
 				</div>
 			</div>
 		</Wrapper>

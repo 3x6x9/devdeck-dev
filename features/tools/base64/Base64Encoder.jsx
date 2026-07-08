@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import ToolLayout from "@/features/tools/ToolLayout";
 
 import { Trash2, ArrowLeftRight } from "lucide-react";
@@ -9,30 +8,32 @@ import {
 	encodeBase64,
 	decodeBase64
 } from "@/lib/encoding/base64";
-import { isBase64 } from "@/lib/validators/base64";
 
+import { isBase64 } from "@/lib/validators/base64";
 import { INPUT_LIMITS } from "@/lib/constants";
+
+import useTool from "@/hooks/useTool";
+
 import ToolInput from "@/features/tools/shared/ToolInput";
 import ToolActions from "@/features/tools/shared/ToolActions";
 import ToolError from "@/features/tools/shared/ToolError";
 import ToolOutput from "@/features/tools/shared/ToolOutput";
 
 export default function Base64Encoder() {
-	const [input, setInput] = useState("");
-	const [output, setOutput] = useState("");
-	const [error, setError] = useState("");
-	const [copied, setCopied] = useState(false);
-
-	const handleKeyDown = (e) => {
-		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-			e.preventDefault();
-			handleEncode();
-		}
-
-		if (e.key === "Escape") {
-			handleClear();
-		}
-	};
+	const {
+		input,
+		setInput,
+		output,
+		setOutput,
+		error,
+		setError,
+		copied,
+		resetStatus,
+		resetFeedback,
+		handleClear,
+		handleCopy,
+		handleKeyDown
+	} = useTool();
 
 	const exceedsLimit = () => {
 		if (input.length > INPUT_LIMITS.BASE64) {
@@ -48,8 +49,8 @@ export default function Base64Encoder() {
 	const handleEncode = () => {
 		if (exceedsLimit()) return;
 
-		setError("");
-		setCopied(false);
+		resetStatus();
+
 		setOutput(encodeBase64(input));
 	};
 
@@ -57,6 +58,7 @@ export default function Base64Encoder() {
 		if (exceedsLimit()) return;
 
 		const sanitized = input.replace(/\s+/g, "");
+
 		if (!isBase64(sanitized)) {
 			setError("Invalid Base64 string.");
 			setOutput("");
@@ -64,34 +66,11 @@ export default function Base64Encoder() {
 		}
 
 		try {
-			setError("");
-			setCopied(false);
+			resetStatus();
 			setOutput(decodeBase64(sanitized));
 		} catch {
 			setError("Invalid Base64 string.");
 			setOutput("");
-			setCopied(false);
-		}
-	};
-
-	const handleClear = () => {
-		setInput("");
-		setOutput("");
-		setError("");
-		setCopied(false);
-	};
-
-	const handleCopy = async () => {
-		if (!output) return;
-
-		try {
-			await navigator.clipboard.writeText(output);
-
-			setCopied(true);
-			setTimeout(() => setCopied(false), 2000);
-		} catch (err) {
-			console.error(err);
-			setError("Unable to copy to clipboard.");
 		}
 	};
 
@@ -101,22 +80,18 @@ export default function Base64Encoder() {
 			description="Encode and decode Base64 strings safely."
 			category="Encoding"
 		>
-			{/* INPUT */}
 			<ToolInput
 				value={input}
 				onChange={(value) => {
 					setInput(value);
-					setOutput("");
-					setError("");
-					setCopied(false);
+					resetFeedback();
 				}}
-				onKeyDown={handleKeyDown}
+				onKeyDown={handleKeyDown(handleEncode)}
 				placeholder="Enter text or Base64 string..."
 				maxLength={INPUT_LIMITS.BASE64}
 				extraText={true}
 			/>
 
-			{/* ACTIONS */}
 			<ToolActions
 				actions={[
 					{
@@ -138,17 +113,14 @@ export default function Base64Encoder() {
 				]}
 			/>
 
-			{/* ERROR */}
 			<ToolError error={error} />
 
-			{/* OUTPUT */}
 			<ToolOutput
 				output={output}
 				placeholder="Your encoded or decoded output will appear here."
 				copied={copied}
 				onCopy={handleCopy}
 			/>
-
 		</ToolLayout>
 	);
 }

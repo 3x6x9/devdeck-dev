@@ -1,35 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { Trash2, Minimize2, Maximize2 } from "lucide-react";
 
 import ToolLayout from "@/features/tools/ToolLayout";
-
-import { Trash2, Minimize2, Maximize2 } from "lucide-react";
 
 import { INPUT_LIMITS } from "@/lib/constants";
 import { formatJson, minifyJson } from "@/lib/formatting/json";
 import { parseJson } from "@/lib/validators/json";
+
+import useTool from "@/hooks/useTool";
+
 import ToolInput from "@/features/tools/shared/ToolInput";
 import ToolActions from "@/features/tools/shared/ToolActions";
 import ToolError from "@/features/tools/shared/ToolError";
 import ToolOutput from "@/features/tools/shared/ToolOutput";
 
 export default function JsonFormatter() {
-	const [input, setInput] = useState("");
-	const [output, setOutput] = useState("");
-	const [error, setError] = useState("");
-	const [copied, setCopied] = useState(false);
+	const {
+		input,
+		setInput,
 
-	const handleKeyDown = (e) => {
-		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-			e.preventDefault();
-			handleFormat();
-		}
+		output,
+		setOutput,
 
-		if (e.key === "Escape") {
-			handleClear();
-		}
-	};
+		error,
+		setError,
+
+		copied,
+
+		resetStatus,
+		resetFeedback,
+
+		handleClear,
+		handleCopy,
+		handleKeyDown
+	} = useTool();
 
 	const exceedsLimit = () => {
 		if (input.length > INPUT_LIMITS.JSON) {
@@ -45,20 +50,24 @@ export default function JsonFormatter() {
 
 	const runTransform = (transformFn, errorMessage) => {
 		if (exceedsLimit()) return;
+
+		resetStatus();
+
 		try {
-			setError("");
-			setCopied(false);
 			if (!input.trim()) {
 				setOutput("");
 				setError("Please enter some JSON.");
 				return;
 			}
+
 			const result = parseJson(input);
+
 			if (!result.success) {
 				setOutput("");
 				setError(result.error);
 				return;
 			}
+
 			setOutput(transformFn(result.data));
 		} catch {
 			setOutput("");
@@ -66,32 +75,12 @@ export default function JsonFormatter() {
 		}
 	};
 
-	const handleFormat = () => runTransform(formatJson, "Unable to format JSON.");
-
-	const handleMinify = () => runTransform(minifyJson, "Unable to minify JSON.");
-
-	const handleClear = () => {
-		setInput("");
-		setOutput("");
-		setError("");
-		setCopied(false);
+	const handleFormat = () => {
+		runTransform(formatJson, "Unable to format JSON.");
 	};
 
-	const handleCopy = async () => {
-		if (!output) return;
-
-		try {
-			await navigator.clipboard.writeText(output);
-
-			setCopied(true);
-
-			setTimeout(() => {
-				setCopied(false);
-			}, 2000);
-		} catch (err) {
-			console.error(err);
-			setError("Unable to copy to clipboard.");
-		}
+	const handleMinify = () => {
+		runTransform(minifyJson, "Unable to minify JSON.");
 	};
 
 	return (
@@ -100,21 +89,16 @@ export default function JsonFormatter() {
 			description="Format, validate and minify JSON."
 			category="Developer Utilities"
 		>
-			{/* Input */}
 			<ToolInput
 				value={input}
 				onChange={(value) => {
 					setInput(value);
-					setOutput("");
-					setError("");
-					setCopied(false);
+					resetFeedback();
 				}}
-				onKeyDown={handleKeyDown}
+				onKeyDown={handleKeyDown(handleFormat)}
 				placeholder="Paste your JSON here..."
 				maxLength={INPUT_LIMITS.JSON}
 			/>
-
-			{/* Actions */}
 
 			<ToolActions
 				actions={[
@@ -138,11 +122,7 @@ export default function JsonFormatter() {
 				]}
 			/>
 
-			{/* Error */}
-
 			<ToolError error={error} />
-
-			{/* Output */}
 
 			<ToolOutput
 				output={output}
@@ -150,7 +130,6 @@ export default function JsonFormatter() {
 				copied={copied}
 				onCopy={handleCopy}
 			/>
-
 		</ToolLayout>
 	);
 }

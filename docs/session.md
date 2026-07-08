@@ -1,7 +1,7 @@
 # 📌 DevDeck Session Memory
 
 **Last Updated:**
-2026-07-07
+2026-07-08
 
 ---
 
@@ -38,13 +38,14 @@ Established principles:
 * Tool Registry as the single source of truth
 * shared ToolLayout
 * shared tool UI components
+* reusable hooks for shared tool behavior
 * strict separation of:
 
   * UI
   * validation
   * transformation
   * formatting
-* reusable library layers
+  * shared interaction logic
 
 The focus has shifted from architecture creation to architecture consistency.
 
@@ -78,6 +79,10 @@ features/
     base64/
     json-formatter/
     jwt/
+    hash-generator/
+
+hooks/
+  useTool.js
 
 lib/
   constants.js
@@ -89,13 +94,13 @@ lib/
 
 data/
   tools.js
-```
+````
 
 ---
 
-# 📄 Route Pattern (NEW STANDARD)
+# 📄 Route Pattern (STANDARD)
 
-Every tool route now follows the same structure.
+Every tool route follows the same structure.
 
 Example:
 
@@ -124,15 +129,17 @@ export default function Page() {
 }
 ```
 
-**No client logic belongs inside `page.js`.**
+Rules:
 
-All interactive logic lives inside:
+* page.js remains a server component
+* no client logic inside page.js
+* no state inside page.js
+
+All interactive logic belongs inside:
 
 ```text
 features/tools/<tool>/<Tool>.jsx
 ```
-
-This pattern should now be considered the project standard.
 
 ---
 
@@ -158,6 +165,8 @@ Stores:
 * featured
 * icon
 
+All dashboard/tool discovery logic should use the registry.
+
 ---
 
 # 🧰 Implemented Tools
@@ -182,7 +191,24 @@ Validation:
 lib/schemas/qrCodeSchema.js
 ```
 
-Uses Zod.
+Uses:
+
+* Zod schema validation
+* qrcode package
+
+Note:
+
+QR Code Generator is intentionally **not migrated to useTool**.
+
+Reason:
+
+The tool has custom state:
+
+* generated image data URL
+* loading state
+* download behavior
+
+It does not fit the generic text-output lifecycle.
 
 ---
 
@@ -200,6 +226,14 @@ Validation:
 lib/validators/unixTime.js
 ```
 
+Note:
+
+Unix Time Converter is also intentionally not migrated to useTool.
+
+Reason:
+
+The tool has custom conversion state and multiple modes.
+
 ---
 
 ## ✅ URL Encoder (Tier 1)
@@ -210,7 +244,27 @@ Route:
 /tools/url-encoder
 ```
 
-Raw input tool.
+Status:
+
+Complete
+
+Architecture:
+
+Uses:
+
+```text
+hooks/useTool.js
+```
+
+Features:
+
+* encodeURIComponent
+* decodeURIComponent
+* copy support
+* clear support
+* keyboard shortcuts
+
+No dedicated validator required.
 
 ---
 
@@ -234,6 +288,23 @@ Transformation:
 lib/encoding/base64.js
 ```
 
+Architecture:
+
+Uses:
+
+```text
+hooks/useTool.js
+```
+
+Features:
+
+* encode
+* decode
+* validation
+* copy support
+* clear support
+* keyboard shortcuts
+
 ---
 
 ## ✅ JSON Formatter (Tier 2)
@@ -246,16 +317,24 @@ Route:
 
 Architecture:
 
-Validation
+Validation:
 
 ```text
 lib/validators/json.js
 ```
 
-Formatting
+Formatting:
 
 ```text
 lib/formatting/json.js
+```
+
+Architecture:
+
+Uses:
+
+```text
+hooks/useTool.js
 ```
 
 Important optimization:
@@ -263,13 +342,11 @@ Important optimization:
 * JSON parsed only once
 * formatting operates on validated object
 
-This architecture is now considered the Tier 2 reference implementation.
+This remains the Tier 2 reference implementation.
 
 ---
 
 ## ✅ JWT Decoder (Tier 2)
-
-**NEW**
 
 Route:
 
@@ -279,16 +356,24 @@ Route:
 
 Architecture:
 
-Validation
+Validation:
 
 ```text
 lib/validators/jwt.js
 ```
 
-Transformation
+Transformation:
 
 ```text
 lib/encoding/jwt.js
+```
+
+Architecture:
+
+Uses:
+
+```text
+hooks/useTool.js
 ```
 
 Current Features:
@@ -337,9 +422,72 @@ JWT Decoder is considered complete for v1.
 
 ---
 
+## ✅ Hash Generator (Tier 2)
+
+Route:
+
+```text
+/tools/hash-generator
+```
+
+Status:
+
+Complete v1
+
+Architecture:
+
+Validation:
+
+```text
+lib/validators/hash.js
+```
+
+Transformation:
+
+```text
+lib/encoding/hash.js
+```
+
+Uses:
+
+```text
+hooks/useTool.js
+```
+
+Supported algorithms:
+
+* SHA-1
+* SHA-256
+* SHA-384
+* SHA-512
+
+Implementation:
+
+* Web Crypto API
+
+Important:
+
+MD5 was intentionally removed.
+
+Tool-specific state:
+
+```text
+algorithm
+```
+
+remains inside the feature component.
+
+Generic lifecycle state is handled by:
+
+```text
+hooks/useTool.js
+```
+
+---
+
 # 🧠 JWT Decoder Roadmap (Future Enhancements)
 
-Do **NOT** implement immediately.
+Do NOT implement immediately.
 
 Potential v2 improvements:
 
@@ -358,15 +506,11 @@ Example:
 }
 ```
 
----
-
 Display token status:
 
 * Valid
 * Expired
 * Expires in X minutes
-
----
 
 Recognize common claims:
 
@@ -378,11 +522,7 @@ Recognize common claims:
 * iat
 * jti
 
----
-
-Display algorithm badge
-
-Example:
+Display algorithm badge:
 
 ```text
 HS256
@@ -394,11 +534,9 @@ or
 RS256
 ```
 
----
+Possible redesign:
 
-Possible future redesign:
-
-Instead of one text block:
+Instead of:
 
 ```text
 Header
@@ -406,11 +544,9 @@ Payload
 Signature
 ```
 
-Render dedicated cards/sections.
+Use dedicated cards/sections.
 
----
-
-Not planned for the decoder:
+Not planned:
 
 * JWT signing
 * JWT generation
@@ -418,7 +554,7 @@ Not planned for the decoder:
 * PEM parsing
 * JWK support
 
-Those belong in separate future tools.
+Those belong in separate tools.
 
 ---
 
@@ -426,9 +562,9 @@ Those belong in separate future tools.
 
 ## 🟢 Tier 1
 
-Raw input
+Raw input.
 
-No validation
+No validation.
 
 Examples:
 
@@ -445,7 +581,7 @@ Rules:
 
 ## 🟡 Tier 2
 
-Functional validation
+Functional validation.
 
 Examples:
 
@@ -453,8 +589,8 @@ Examples:
 * Base64
 * Unix Time
 * JWT Decoder
-* URL Parser
 * Hash Generator
+* URL Parser
 * HTML Entity Decoder
 
 Rules:
@@ -469,9 +605,9 @@ Rules:
 
 ## 🔵 Tier 3
 
-Structured validation
+Structured validation.
 
-Examples:
+Example:
 
 * QR Code Generator
 
@@ -495,6 +631,7 @@ constants.js
 encoding/
   base64.js
   jwt.js
+  hash.js
 
 formatting/
   json.js
@@ -504,44 +641,190 @@ validators/
   json.js
   jwt.js
   unixTime.js
+  hash.js
 
 schemas/
   qrCodeSchema.js
 ```
 
-Responsibilities
+Responsibilities:
 
-encoding/
+## encoding/
 
-* pure transformations
+Pure transformations.
 
-formatting/
+Examples:
 
-* formatting only
-
-validators/
-
-* parsing
-* validation
-* structured return
-
-schemas/
-
-* Zod only
+* Base64 encoding
+* JWT decoding
+* hash generation
 
 ---
 
-# ⌨️ Keyboard Shortcut Standard (NEW)
+## formatting/
 
-Shared `ToolInput` now supports:
+Formatting only.
+
+Examples:
+
+* JSON formatting
+* JSON minification
+
+---
+
+## validators/
+
+Responsible for:
+
+* parsing
+* validation
+* structured returns
+
+---
+
+## schemas/
+
+Zod schemas only.
+
+---
+
+# 🪝 Shared Hook System
+
+Location:
+
+```text
+hooks/useTool.js
+```
+
+Purpose:
+
+Centralize repeated tool behavior.
+
+Handles:
+
+* input state
+* output state
+* error state
+* copied state
+* clipboard timeout
+* clear behavior
+* keyboard shortcuts
+
+---
+
+## Current useTool API
+
+State:
+
+```js
+input
+setInput
+
+output
+setOutput
+
+error
+setError
+
+copied
+```
+
+Helpers:
+
+```js
+resetStatus()
+resetFeedback()
+
+handleClear()
+handleCopy()
+handleKeyDown()
+```
+
+---
+
+## resetStatus()
+
+Clears only transient state:
+
+```js
+setError("");
+setCopied(false);
+```
+
+Used when:
+
+* running a new operation
+* replacing output
+
+Example:
+
+```js
+const handleGenerate = () => {
+  resetStatus();
+  setOutput(result);
+};
+```
+
+---
+
+## resetFeedback()
+
+Clears:
+
+```js
+error
+copied
+output
+```
+
+Used when:
+
+* input changes
+* the existing output should disappear
+
+---
+
+## handleClear()
+
+Full tool reset:
+
+Clears:
+
+* input
+* output
+* error
+* copied
+* copy timeout
+
+---
+
+## handleKeyDown()
+
+Shared shortcut handling:
+
+```text
+Ctrl + Enter
+⌘ + Enter
+
+→ execute primary action
+
+
+Escape
+
+→ clear tool
+```
+
+---
+
+# ⌨️ Keyboard Shortcut Standard
+
+Shared `ToolInput` supports:
 
 ```jsx
 onKeyDown
 ```
 
-Every interactive tool can opt into keyboard shortcuts.
-
-Current standard:
+Every action-based tool should use:
 
 ```text
 Ctrl + Enter
@@ -553,15 +836,13 @@ or
 ⌘ + Enter
 ```
 
-Executes the primary tool action.
+for the primary action.
 
-Future consideration:
+Escape clears the tool through:
 
 ```text
-Escape
+useTool.handleClear()
 ```
-
-may clear the tool.
 
 ---
 
@@ -576,9 +857,9 @@ ToolError
 ToolOutput
 ```
 
-All new tools must use these.
+All new text-based tools must use these.
 
-No duplicated UI.
+No duplicated UI logic.
 
 ---
 
@@ -590,27 +871,31 @@ Working well:
 * route consistency
 * Tier architecture
 * JWT Decoder architecture
+* Hash Generator architecture
+* useTool abstraction
 * keyboard shortcuts
 * ToolLayout
 * registry-driven dashboard
 
 Future refactors:
 
-* extract clipboard hook
 * improve ToolOutput for sectioned rendering
 * Dashboard v2
 * search
 * category grouping
 * badges
 
-Clipboard extraction idea:
+Potential future hook improvements:
+
+* clipboard-specific hook extraction
+
+Not currently needed because:
 
 ```text
-hooks/
-  useClipboard.js
+useTool.js
 ```
 
-Not a current priority.
+handles the common lifecycle well.
 
 ---
 
@@ -620,11 +905,12 @@ Platform expansion.
 
 Architecture is considered stable.
 
-Priority is now:
+Priority:
 
 * build more tools
 * keep architecture consistent
 * avoid unnecessary refactors
+* extract abstractions only when repeated patterns are proven
 
 ---
 
@@ -632,36 +918,7 @@ Priority is now:
 
 Priority order:
 
-## 1. Hash Generator (Recommended Next)
-
-Tier:
-
-Tier 2
-
-Suggested algorithms:
-
-* MD5
-* SHA-1
-* SHA-256
-* SHA-384
-* SHA-512
-
-Implementation:
-
-Prefer Web Crypto API where available.
-
-Architecture:
-
-```text
-validators/hash.js
-encoding/hash.js
-```
-
-Shared UI.
-
----
-
-## 2. UUID Generator
+## 1. UUID Generator
 
 Tier:
 
@@ -675,17 +932,25 @@ Features:
 * regenerate
 * clear
 
-Very quick implementation.
+Expected to use:
+
+```text
+hooks/useTool.js
+```
 
 ---
 
-## 3. HTML Entity Encoder / Decoder
+## 2. HTML Entity Encoder / Decoder
+
+Tier:
 
 Tier 2
 
 ---
 
-## 4. URL Parser
+## 3. URL Parser
+
+Tier:
 
 Tier 2
 
@@ -700,7 +965,9 @@ Possible output:
 
 ---
 
-## 5. Cron Parser
+## 4. Cron Parser
+
+Tier:
 
 Tier 2
 
@@ -718,11 +985,13 @@ Continue following these standards:
 * Tool Registry is source of truth
 * ToolLayout everywhere
 * shared UI everywhere
+* useTool for generic tool lifecycle behavior
 * validation separated from transformation
 * no duplicated UI
 * no parsing inside formatting
 * maintain Tier architecture
 * keyboard shortcuts for action-based tools
+* do not force custom tools into generic abstractions
 
 ---
 
@@ -748,6 +1017,7 @@ Architecture:
 * page.js is a server component
 * all client logic lives inside feature components
 * strict Tier 1 / Tier 2 / Tier 3 validation architecture
+* shared lifecycle behavior handled by `hooks/useTool.js`
 
 Current completed tools:
 
@@ -757,6 +1027,7 @@ Current completed tools:
 * Base64 Encoder
 * JSON Formatter
 * JWT Decoder
+* Hash Generator
 
 Recent additions:
 
@@ -764,20 +1035,38 @@ Recent additions:
 
   * `lib/validators/jwt.js`
   * `lib/encoding/jwt.js`
-* `ToolInput` now supports `onKeyDown`
-* Ctrl/⌘ + Enter executes the primary action
-* Route pattern standardized (`page.js` renders feature component only)
+
+* Hash Generator implemented using:
+
+  * `lib/validators/hash.js`
+  * `lib/encoding/hash.js`
+
+* `ToolInput` supports `onKeyDown`
+
+* `useTool.js` now centralizes:
+
+  * clear
+  * copy
+  * keyboard shortcuts
+  * shared tool state
+
+* `resetStatus()` and `resetFeedback()` distinguish between:
+
+  * clearing transient state
+  * clearing output state
 
 Current focus:
 
-Expand DevDeck with additional developer utilities while preserving the established architecture and consistency.
+Expand DevDeck with additional developer utilities while preserving architecture consistency.
 
 Recommended next tool:
 
-1. Hash Generator (Tier 2)
+1. UUID Generator (Tier 1)
 
 Followed by:
 
-2. UUID Generator (Tier 1)
+2. HTML Entity Encoder / Decoder
 
-Continue using the shared UI system and maintain strict separation between validation, transformation, formatting, and presentation.
+3. URL Parser
+
+Continue using the shared UI system and maintain strict separation between validation, transformation, formatting, presentation, and shared lifecycle logic.

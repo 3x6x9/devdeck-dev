@@ -1,12 +1,9 @@
-// data/tools.js
-
-import { QrCode, Clock3, CodeXml, Binary, Braces, KeyRound } from "lucide-react";
+import { QrCode, Clock3, CodeXml, Binary, Braces, KeyRound, Fingerprint } from "lucide-react";
 
 /**
  * DevDeck Tool Registry
  * Single source of truth for all tools in the application
  */
-
 export const tools = [
 	{
 		id: "qr-code",
@@ -76,7 +73,7 @@ export const tools = [
 			"decode",
 			"text"
 		],
-		featured: true
+		featured: false
 	},
 	{
 		id: "json-formatter",
@@ -85,7 +82,7 @@ export const tools = [
 		href: "/tools/json-formatter",
 		category: "Developer Utilities",
 		accent: "red",
-		featured: true,
+		featured: false,
 		tags: ["json", "formatter", "validator"],
 		icon: Braces,
 		status: "available"
@@ -97,9 +94,21 @@ export const tools = [
 		href: "/tools/jwt-decoder",
 		category: "Encoding",
 		accent: "purple",
-		featured: true,
+		featured: false,
 		tags: ["jwt", "token", "json", "auth"],
 		icon: KeyRound,
+		status: "available"
+	},
+	{
+		id: "hash-generator",
+		title: "Hash Generator",
+		description: "Generate SHA-1, SHA-256, SHA-384, and SHA-512 hashes from text.",
+		href: "/tools/hash-generator",
+		category: "Encoding",
+		accent: "yellow",
+		tags: ["hash", "sha", "crypto", "security"],
+		featured: true,
+		icon: Fingerprint,
 		status: "available"
 	}
 ];

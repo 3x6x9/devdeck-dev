@@ -1,31 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import { Trash2, ArrowLeftRight } from "lucide-react";
+
 import ToolLayout from "@/features/tools/ToolLayout";
 
-import { Trash2, ArrowLeftRight } from "lucide-react";
 import { INPUT_LIMITS } from "@/lib/constants";
+
+import useTool from "@/hooks/useTool";
+
 import ToolInput from "@/features/tools/shared/ToolInput";
 import ToolActions from "@/features/tools/shared/ToolActions";
 import ToolError from "@/features/tools/shared/ToolError";
 import ToolOutput from "@/features/tools/shared/ToolOutput";
 
 export default function UrlEncoder() {
-	const [input, setInput] = useState("");
-	const [output, setOutput] = useState("");
-	const [error, setError] = useState("");
-	const [copied, setCopied] = useState(false);
+	const {
+		input,
+		setInput,
 
-	const handleKeyDown = (e) => {
-		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-			e.preventDefault();
-			handleEncode();
-		}
+		output,
+		setOutput,
 
-		if (e.key === "Escape") {
-			handleClear();
-		}
-	};
+		error,
+		setError,
+
+		copied,
+
+		resetStatus,
+		resetFeedback,
+
+		handleClear,
+		handleCopy,
+		handleKeyDown
+	} = useTool();
 
 	const exceedsLimit = () => {
 		if (input.length > INPUT_LIMITS.DEFAULT) {
@@ -35,56 +42,31 @@ export default function UrlEncoder() {
 			setOutput("");
 			return true;
 		}
+
 		return false;
 	};
 
 	const handleEncode = () => {
 		if (exceedsLimit()) return;
+
 		try {
-			setError("");
-			setCopied(false);
+			resetStatus();
 			setOutput(encodeURIComponent(input));
 		} catch {
 			setOutput("");
-			setCopied(false);
 			setError("Invalid input for encoding.");
 		}
 	};
 
 	const handleDecode = () => {
 		if (exceedsLimit()) return;
+
 		try {
-			setError("");
-			setCopied(false);
+			resetStatus();
 			setOutput(decodeURIComponent(input));
 		} catch {
 			setOutput("");
-			setCopied(false);
 			setError("Invalid encoded URL.");
-		}
-	};
-
-	const handleClear = () => {
-		setInput("");
-		setOutput("");
-		setError("");
-		setCopied(false);
-	};
-
-	const handleCopy = async () => {
-		if (!output) return;
-
-		try {
-			await navigator.clipboard.writeText(output);
-
-			setCopied(true);
-
-			setTimeout(() => {
-				setCopied(false);
-			}, 2000);
-		} catch (err) {
-			console.error(err);
-			setError("Unable to copy to clipboard.");
 		}
 	};
 
@@ -94,23 +76,16 @@ export default function UrlEncoder() {
 			description="Encode or decode URL strings safely."
 			category="Encoding"
 		>
-
-			{/* Input */}
-
 			<ToolInput
 				value={input}
 				onChange={(value) => {
 					setInput(value);
-					setOutput("");
-					setError("");
-					setCopied(false);
+					resetFeedback();
 				}}
-				onKeyDown={handleKeyDown}
+				onKeyDown={handleKeyDown(handleEncode)}
 				placeholder="Enter text or a URL..."
 				maxLength={INPUT_LIMITS.DEFAULT}
 			/>
-
-			{/* Actions */}
 
 			<ToolActions
 				actions={[
@@ -133,11 +108,7 @@ export default function UrlEncoder() {
 				]}
 			/>
 
-			{/* Error */}
-
 			<ToolError error={error} />
-
-			{/* Output */}
 
 			<ToolOutput
 				output={output}
