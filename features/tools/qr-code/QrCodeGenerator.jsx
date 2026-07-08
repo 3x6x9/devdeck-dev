@@ -105,7 +105,7 @@ export default function QrCodeGenerator() {
 						{
 							label: loading ? "Generating..." : "Generate",
 							onClick: generateQR,
-							disabled: loading ?? true
+							disabled: loading
 						}, {
 							label: "Clear",
 							icon: Trash2,

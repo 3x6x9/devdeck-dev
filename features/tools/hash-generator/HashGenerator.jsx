@@ -86,19 +86,22 @@ export default function HashGenerator() {
 			<div className="mb-4">
 				<Select
 					value={algorithm}
-					onValueChange={setAlgorithm}
+					onValueChange={(value) => {
+						setAlgorithm(value);
+						resetFeedback();
+					}}
 				>
 					<SelectTrigger>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
-						{ALGORITHMS.map((algorithm) => (
+						{ALGORITHMS.map((algo) => (
 							<SelectItem
-								key={algorithm}
-								value={algorithm}
+								key={algo}
+								value={algo}
 							>
-								{algorithm}
+								{algo}
 							</SelectItem>
 						))}
 					</SelectContent>

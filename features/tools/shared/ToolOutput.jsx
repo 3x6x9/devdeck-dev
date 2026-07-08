@@ -23,6 +23,7 @@ export default function ToolOutput({
 					size="sm"
 					onClick={onCopy}
 					disabled={!output}
+					aria-live="polite"
 				>
 					{copied ? (
 						<>
