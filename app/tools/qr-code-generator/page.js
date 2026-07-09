@@ -1,4 +1,4 @@
-import QrCodeGenerator from "@/features/tools/qr-code/QrCodeGenerator";
+import QrCodeGenerator from "@/features/tools/qr-code-generator/QrCodeGenerator";
 
 export const metadata = {
 	title: "QR Code Generator",

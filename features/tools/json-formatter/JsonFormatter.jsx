@@ -87,7 +87,7 @@ export default function JsonFormatter() {
 		<ToolLayout
 			title="JSON Formatter"
 			description="Format, validate and minify JSON."
-			category="Developer Utilities"
+			category="Utilities"
 		>
 			<ToolInput
 				value={input}

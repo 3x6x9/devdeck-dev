@@ -1,4 +1,4 @@
-import Base64Encoder from "@/features/tools/base64/Base64Encoder";
+import Base64Encoder from "@/features/tools/base64-encoder/Base64Encoder";
 
 export const metadata = {
 	title: "Base64 Encoder",

@@ -1,7 +1,7 @@
 # 📌 DevDeck Session Memory
 
 **Last Updated:**
-2026-07-08
+2026-07-09
 
 ---
 
@@ -47,7 +47,11 @@ Established principles:
   * formatting
   * shared interaction logic
 
-The focus has shifted from architecture creation to architecture consistency.
+Current focus:
+
+* expand platform capabilities
+* keep implementations consistent
+* avoid unnecessary abstractions
 
 ---
 
@@ -73,13 +77,15 @@ features/
       ToolError.jsx
       ToolOutput.jsx
 
-    qr-code/
-    unix-time/
+    qr-code-generator/
+    unix-time-converter/
     url-encoder/
     base64/
     json-formatter/
     jwt/
     hash-generator/
+    uuid-generator/
+    html-entity-encoder/
 
 hooks/
   useTool.js
@@ -94,7 +100,7 @@ lib/
 
 data/
   tools.js
-````
+```
 
 ---
 
@@ -113,21 +119,6 @@ Contains only:
 * metadata
 * server component
 * renders feature component
-
-Example:
-
-```jsx
-import JwtDecoder from "@/features/tools/jwt/JwtDecoder";
-
-export const metadata = {
-  title: "...",
-  description: "...",
-};
-
-export default function Page() {
-  return <JwtDecoder />;
-}
-```
 
 Rules:
 
@@ -178,12 +169,10 @@ All dashboard/tool discovery logic should use the registry.
 Route:
 
 ```text
-/tools/qr-code
+/tools/qr-code-generator
 ```
 
-Status:
-
-Complete
+Complete.
 
 Validation:
 
@@ -196,19 +185,15 @@ Uses:
 * Zod schema validation
 * qrcode package
 
-Note:
-
-QR Code Generator is intentionally **not migrated to useTool**.
+Not migrated to `useTool`.
 
 Reason:
 
-The tool has custom state:
+Custom state:
 
 * generated image data URL
 * loading state
 * download behavior
-
-It does not fit the generic text-output lifecycle.
 
 ---
 
@@ -217,7 +202,7 @@ It does not fit the generic text-output lifecycle.
 Route:
 
 ```text
-/tools/unix-time
+/tools/unix-time-converter
 ```
 
 Validation:
@@ -226,13 +211,11 @@ Validation:
 lib/validators/unixTime.js
 ```
 
-Note:
-
-Unix Time Converter is also intentionally not migrated to useTool.
+Not migrated to `useTool`.
 
 Reason:
 
-The tool has custom conversion state and multiple modes.
+Custom conversion state and multiple modes.
 
 ---
 
@@ -244,12 +227,6 @@ Route:
 /tools/url-encoder
 ```
 
-Status:
-
-Complete
-
-Architecture:
-
 Uses:
 
 ```text
@@ -260,11 +237,19 @@ Features:
 
 * encodeURIComponent
 * decodeURIComponent
-* copy support
-* clear support
+* copy
+* clear
 * keyboard shortcuts
 
-No dedicated validator required.
+No dedicated validator.
+
+Uses converter pattern:
+
+```text
+Encode
+Decode
+Clear
+```
 
 ---
 
@@ -273,7 +258,7 @@ No dedicated validator required.
 Route:
 
 ```text
-/tools/base64
+/tools/base64-encoder
 ```
 
 Validation:
@@ -288,8 +273,6 @@ Transformation:
 lib/encoding/base64.js
 ```
 
-Architecture:
-
 Uses:
 
 ```text
@@ -301,8 +284,8 @@ Features:
 * encode
 * decode
 * validation
-* copy support
-* clear support
+* copy
+* clear
 * keyboard shortcuts
 
 ---
@@ -314,8 +297,6 @@ Route:
 ```text
 /tools/json-formatter
 ```
-
-Architecture:
 
 Validation:
 
@@ -329,20 +310,18 @@ Formatting:
 lib/formatting/json.js
 ```
 
-Architecture:
-
 Uses:
 
 ```text
 hooks/useTool.js
 ```
 
-Important optimization:
+Important:
 
-* JSON parsed only once
-* formatting operates on validated object
+* JSON parsed once
+* formatting works on validated object
 
-This remains the Tier 2 reference implementation.
+Reference Tier 2 implementation.
 
 ---
 
@@ -353,8 +332,6 @@ Route:
 ```text
 /tools/jwt-decoder
 ```
-
-Architecture:
 
 Validation:
 
@@ -368,57 +345,38 @@ Transformation:
 lib/encoding/jwt.js
 ```
 
-Architecture:
-
 Uses:
 
 ```text
 hooks/useTool.js
 ```
 
-Current Features:
+Features:
 
 * JWT validation
 * Base64URL decoding
-* Header decoding
-* Payload decoding
-* Signature display
+* header decoding
+* payload decoding
+* signature display
 * formatted JSON output
 * copy support
-* clear action
-* keyboard shortcut support
-* shared UI components
-* monospace output
+* clear support
+* keyboard shortcuts
+* shared UI
 
 Pipeline:
 
 ```text
 Input
-   ↓
+ ↓
 parseJwt()
-   ↓
+ ↓
 decodeJwt()
-   ↓
+ ↓
 ToolOutput
 ```
 
-Current Output:
-
-```text
-Header
-------
-{ ... }
-
-Payload
--------
-{ ... }
-
-Signature
----------
-xxxxxxxxxxxxxxxx
-```
-
-JWT Decoder is considered complete for v1.
+Complete for v1.
 
 ---
 
@@ -429,12 +387,6 @@ Route:
 ```text
 /tools/hash-generator
 ```
-
-Status:
-
-Complete v1
-
-Architecture:
 
 Validation:
 
@@ -465,9 +417,7 @@ Implementation:
 
 * Web Crypto API
 
-Important:
-
-MD5 was intentionally removed.
+MD5 intentionally removed.
 
 Tool-specific state:
 
@@ -475,86 +425,134 @@ Tool-specific state:
 algorithm
 ```
 
-remains inside the feature component.
+remains inside component.
 
-Generic lifecycle state is handled by:
+---
+
+## ✅ UUID Generator (Tier 1)
+
+Route:
+
+```text
+/tools/uuid-generator
+```
+
+Status:
+
+Complete v1.
+
+Architecture:
+
+Transformation:
+
+```text
+lib/encoding/uuid.js
+```
+
+Uses:
 
 ```text
 hooks/useTool.js
 ```
 
+Features:
+
+* generate UUID v4
+* generate multiple UUIDs
+* copy support
+* clear support
+* shared error handling
+* shared output handling
+
+Tool-specific state:
+
+```text
+count
+```
+
+UI pattern:
+
+```text
+Select quantity
+
+Generate
+Clear
+
+ToolOutput
+```
+
+No:
+
+* validators
+* schemas
+* formatting
+
+Uses native:
+
+```js
+crypto.randomUUID()
+```
+
 ---
 
-# 🧠 JWT Decoder Roadmap (Future Enhancements)
+## ✅ HTML Entity Encoder (Tier 2)
 
-Do NOT implement immediately.
-
-Potential v2 improvements:
-
-## High Priority
-
-* human-readable `iat`
-* human-readable `exp`
-* human-readable `nbf`
-
-Example:
-
-```json
-{
-  "exp": 1750000000,
-  "expReadable": "2025-06-15T08:30:00Z"
-}
-```
-
-Display token status:
-
-* Valid
-* Expired
-* Expires in X minutes
-
-Recognize common claims:
-
-* iss
-* sub
-* aud
-* exp
-* nbf
-* iat
-* jti
-
-Display algorithm badge:
+Route:
 
 ```text
-HS256
+/tools/html-entity-encoder
 ```
 
-or
+Status:
+
+Complete v1.
+
+Architecture:
+
+Validation:
 
 ```text
-RS256
+lib/validators/htmlEntity.js
 ```
 
-Possible redesign:
-
-Instead of:
+Transformation:
 
 ```text
-Header
-Payload
-Signature
+lib/encoding/htmlEntity.js
 ```
 
-Use dedicated cards/sections.
+Uses:
 
-Not planned:
+```text
+hooks/useTool.js
+```
 
-* JWT signing
-* JWT generation
-* Signature verification
-* PEM parsing
-* JWK support
+Features:
 
-Those belong in separate tools.
+* encode HTML entities
+* decode HTML entities
+* copy
+* clear
+* keyboard shortcuts
+* shared UI components
+
+UI pattern:
+
+```text
+Encode
+Decode
+Clear
+```
+
+Similar to:
+
+```text
+URL Encoder
+```
+
+Transformation is pure JavaScript.
+
+No DOM-based decoding.
 
 ---
 
@@ -562,7 +560,7 @@ Those belong in separate tools.
 
 ## 🟢 Tier 1
 
-Raw input.
+Raw input or no input.
 
 No validation.
 
@@ -587,11 +585,10 @@ Examples:
 
 * JSON Formatter
 * Base64
-* Unix Time
 * JWT Decoder
 * Hash Generator
+* HTML Entity Encoder
 * URL Parser
-* HTML Entity Decoder
 
 Rules:
 
@@ -599,7 +596,7 @@ Rules:
 * parsing
 * try/catch
 * structured return
-* transformation happens afterwards
+* transformation afterwards
 
 ---
 
@@ -632,6 +629,8 @@ encoding/
   base64.js
   jwt.js
   hash.js
+  uuid.js
+  htmlEntity.js
 
 formatting/
   json.js
@@ -642,49 +641,11 @@ validators/
   jwt.js
   unixTime.js
   hash.js
+  htmlEntity.js
 
 schemas/
   qrCodeSchema.js
 ```
-
-Responsibilities:
-
-## encoding/
-
-Pure transformations.
-
-Examples:
-
-* Base64 encoding
-* JWT decoding
-* hash generation
-
----
-
-## formatting/
-
-Formatting only.
-
-Examples:
-
-* JSON formatting
-* JSON minification
-
----
-
-## validators/
-
-Responsible for:
-
-* parsing
-* validation
-* structured returns
-
----
-
-## schemas/
-
-Zod schemas only.
 
 ---
 
@@ -696,10 +657,6 @@ Location:
 hooks/useTool.js
 ```
 
-Purpose:
-
-Centralize repeated tool behavior.
-
 Handles:
 
 * input state
@@ -710,11 +667,7 @@ Handles:
 * clear behavior
 * keyboard shortcuts
 
----
-
-## Current useTool API
-
-State:
+API:
 
 ```js
 input
@@ -727,11 +680,7 @@ error
 setError
 
 copied
-```
 
-Helpers:
-
-```js
 resetStatus()
 resetFeedback()
 
@@ -742,160 +691,135 @@ handleKeyDown()
 
 ---
 
-## resetStatus()
+# ⌨️ Keyboard Shortcut Standard
 
-Clears only transient state:
-
-```js
-setError("");
-setCopied(false);
-```
-
-Used when:
-
-* running a new operation
-* replacing output
-
-Example:
-
-```js
-const handleGenerate = () => {
-  resetStatus();
-  setOutput(result);
-};
-```
-
----
-
-## resetFeedback()
-
-Clears:
-
-```js
-error
-copied
-output
-```
-
-Used when:
-
-* input changes
-* the existing output should disappear
-
----
-
-## handleClear()
-
-Full tool reset:
-
-Clears:
-
-* input
-* output
-* error
-* copied
-* copy timeout
-
----
-
-## handleKeyDown()
-
-Shared shortcut handling:
+Input-based tools:
 
 ```text
 Ctrl + Enter
 ⌘ + Enter
 
-→ execute primary action
-
+→ primary action
 
 Escape
 
-→ clear tool
+→ clear
+```
+
+Generator tools without input:
+
+* useTool lifecycle
+* no forced ToolInput
+* keyboard shortcut support can be added later at layout level if needed
+
+---
+
+# 🎨 Tool UX Patterns
+
+Current proven patterns:
+
+## Generator Tools
+
+Example:
+
+* UUID Generator
+
+Pattern:
+
+```text
+Options
+
+Generate
+
+Clear
+
+Output
 ```
 
 ---
 
-# ⌨️ Keyboard Shortcut Standard
+## Converter Tools
 
-Shared `ToolInput` supports:
+Example:
 
-```jsx
-onKeyDown
-```
+* URL Encoder
+* HTML Entity Encoder
 
-Every action-based tool should use:
-
-```text
-Ctrl + Enter
-```
-
-or
+Pattern:
 
 ```text
-⌘ + Enter
-```
+Input
 
-for the primary action.
+Encode
+Decode
+Clear
 
-Escape clears the tool through:
-
-```text
-useTool.handleClear()
+Output
 ```
 
 ---
 
-# 🎨 Shared UI System
+## Formatter Tools
 
-Shared components:
+Example:
+
+* JSON Formatter
+
+Pattern:
 
 ```text
-ToolInput
-ToolActions
-ToolError
-ToolOutput
+Input
+
+Format
+Minify
+Clear
+
+Output
 ```
-
-All new text-based tools must use these.
-
-No duplicated UI logic.
 
 ---
 
-# ⚙️ Current UX State
+## Parser Tools
 
-Working well:
+Example:
 
-* shared UI consistency
-* route consistency
-* Tier architecture
-* JWT Decoder architecture
-* Hash Generator architecture
-* useTool abstraction
-* keyboard shortcuts
-* ToolLayout
-* registry-driven dashboard
+* JWT Decoder
+* future URL Parser
 
-Future refactors:
-
-* improve ToolOutput for sectioned rendering
-* Dashboard v2
-* search
-* category grouping
-* badges
-
-Potential future hook improvements:
-
-* clipboard-specific hook extraction
-
-Not currently needed because:
+Pattern:
 
 ```text
-useTool.js
+Input
+
+Parse
+Clear
+
+Structured Output
 ```
 
-handles the common lifecycle well.
+---
+
+# 🧠 JWT Decoder Roadmap
+
+Future only.
+
+Do not implement immediately.
+
+Potential v2:
+
+* readable timestamps
+* token expiry status
+* common claim recognition
+* algorithm badge
+* dedicated output cards
+
+Not planned:
+
+* signing
+* generation
+* verification
+* PEM parsing
+* JWK support
 
 ---
 
@@ -903,52 +827,22 @@ handles the common lifecycle well.
 
 Platform expansion.
 
-Architecture is considered stable.
+Architecture is stable.
 
 Priority:
 
 * build more tools
-* keep architecture consistent
-* avoid unnecessary refactors
-* extract abstractions only when repeated patterns are proven
+* preserve consistency
+* avoid premature refactors
+* extract abstractions only after repetition appears
 
 ---
 
 # 🚀 Recommended Next Tools
 
-Priority order:
+Priority:
 
-## 1. UUID Generator
-
-Tier:
-
-Tier 1
-
-Features:
-
-* UUID v4
-* generate multiple
-* copy
-* regenerate
-* clear
-
-Expected to use:
-
-```text
-hooks/useTool.js
-```
-
----
-
-## 2. HTML Entity Encoder / Decoder
-
-Tier:
-
-Tier 2
-
----
-
-## 3. URL Parser
+## 1. URL Parser
 
 Tier:
 
@@ -965,27 +859,35 @@ Possible output:
 
 ---
 
-## 4. Cron Parser
+## 2. Cron Parser
 
 Tier:
 
 Tier 2
 
-Longer-term utility.
+---
+
+## 3. More generator tools
+
+Examples:
+
+* Password Generator
+* Nano ID Generator
+* ULID Generator
 
 ---
 
 # 📌 Development Rules
 
-Continue following these standards:
+Continue following:
 
 * feature-first architecture
-* page.js is server-only
-* client logic belongs in feature component
+* page.js server-only
+* client logic inside feature components
 * Tool Registry is source of truth
 * ToolLayout everywhere
 * shared UI everywhere
-* useTool for generic tool lifecycle behavior
+* useTool for lifecycle behavior
 * validation separated from transformation
 * no duplicated UI
 * no parsing inside formatting
@@ -995,7 +897,7 @@ Continue following these standards:
 
 ---
 
-# 📌 RESTART PROMPT (CRITICAL)
+# 📌 RESTART PROMPT
 
 You are continuing the DevDeck project.
 
@@ -1019,7 +921,7 @@ Architecture:
 * strict Tier 1 / Tier 2 / Tier 3 validation architecture
 * shared lifecycle behavior handled by `hooks/useTool.js`
 
-Current completed tools:
+Completed tools:
 
 * QR Code Generator
 * Unix Time Converter
@@ -1028,45 +930,37 @@ Current completed tools:
 * JSON Formatter
 * JWT Decoder
 * Hash Generator
+* UUID Generator
+* HTML Entity Encoder
 
 Recent additions:
 
-* JWT Decoder implemented using:
+* UUID Generator:
 
-  * `lib/validators/jwt.js`
-  * `lib/encoding/jwt.js`
+  * Tier 1
+  * uses `lib/encoding/uuid.js`
+  * uses `useTool`
+  * generator-style UI pattern
 
-* Hash Generator implemented using:
+* HTML Entity Encoder:
 
-  * `lib/validators/hash.js`
-  * `lib/encoding/hash.js`
+  * Tier 2
+  * uses:
 
-* `ToolInput` supports `onKeyDown`
-
-* `useTool.js` now centralizes:
-
-  * clear
-  * copy
-  * keyboard shortcuts
-  * shared tool state
-
-* `resetStatus()` and `resetFeedback()` distinguish between:
-
-  * clearing transient state
-  * clearing output state
+    * `lib/validators/htmlEntity.js`
+    * `lib/encoding/htmlEntity.js`
+  * follows URL Encoder converter pattern
 
 Current focus:
 
-Expand DevDeck with additional developer utilities while preserving architecture consistency.
+Continue expanding DevDeck with additional developer utilities while maintaining architecture consistency.
 
-Recommended next tool:
+Next recommended tool:
 
-1. UUID Generator (Tier 1)
+1. URL Parser (Tier 2)
 
 Followed by:
 
-2. HTML Entity Encoder / Decoder
+2. Cron Parser
 
-3. URL Parser
-
-Continue using the shared UI system and maintain strict separation between validation, transformation, formatting, presentation, and shared lifecycle logic.
+Continue using shared UI components and maintain strict separation between validation, transformation, formatting, presentation, and lifecycle logic.

@@ -1,4 +1,4 @@
-import UnixTimeConverter from "@/features/tools/unix-time/UnixTimeConverter";
+import UnixTimeConverter from "@/features/tools/unix-time-converter/UnixTimeConverter";
 
 export const metadata = {
 	title: "Unix Time Converter",

@@ -50,8 +50,8 @@ Contains routes only.
 Examples:
 
 - `/`
-- `/tools/qr-code`
-- `/tools/unix-time`
+- `/tools/qr-code-generator`
+- `/tools/unix-time-converter`
 
 No reusable business logic should live here.
 
@@ -66,8 +66,8 @@ Example:
 ```text
 features/
     dashboard/
-    qr-code/
-    unix-time/
+    qr-code-generator/
+    unix-time-converter/
 ```
 
 A feature may contain:

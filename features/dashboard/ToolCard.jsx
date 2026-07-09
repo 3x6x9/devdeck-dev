@@ -4,11 +4,13 @@ import { cn } from "@/lib/utils";
 const ACCENT_GLOW_CLASSES = {
 	emerald: "bg-emerald-400/30 dark:bg-emerald-500",
 	cyan: "bg-cyan-400/30 dark:bg-cyan-500",
-	slate: "bg-slate-400/30 dark:bg-slate-500",
+	olive: "bg-olive-400/30 dark:bg-olive-500",
 	orange: "bg-orange-400/30 dark:bg-orange-500",
 	red: "bg-red-400/30 dark:bg-red-500",
 	purple: "bg-purple-400/30 dark:bg-purple-500",
-	yellow: "bg-yellow-400/30 dark:bg-yellow-500"
+	yellow: "bg-yellow-400/30 dark:bg-yellow-500",
+	pink: "bg-pink-400/30 dark:bg-pink-500",
+	lime: "bg-lime-400/30 dark:bg-lime-500",
 };
 
 export default function ToolCard({ tool }) {

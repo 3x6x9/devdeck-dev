@@ -1,4 +1,4 @@
-import HashGenerator from "../../../features/tools/hash-generator/HashGenerator";
+import HashGenerator from "@/features/tools/hash-generator/HashGenerator";
 
 export const metadata = {
 	title: "Hash Generator",

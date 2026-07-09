@@ -12,7 +12,7 @@
 - [ ] Dashboard search
 - [ ] Tool categories
 - [ ] Empty states
-- [ ] UUID Generator
+- [x] UUID Generator
 - [x] JWT Decoder
 - [x] JSON Formatter
 - [x] Base64 Encoder / Decoder

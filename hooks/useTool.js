@@ -35,7 +35,7 @@ export default function useTool() {
 
 		try {
 			await navigator.clipboard.writeText(output);
-
+			setError("");
 			setCopied(true);
 
 			if (copyTimeout.current) {
