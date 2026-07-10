@@ -80,9 +80,9 @@ features/
     qr-code-generator/
     unix-time-converter/
     url-encoder/
-    base64/
+    base64-encoder/
     json-formatter/
-    jwt/
+    jwt-decoder/
     hash-generator/
     uuid-generator/
     html-entity-encoder/
