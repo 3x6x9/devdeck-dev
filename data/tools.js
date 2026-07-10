@@ -1,4 +1,4 @@
-import { QrCode, Clock3, CodeXml, Binary, Braces, KeyRound, Fingerprint, Hash, Link } from "lucide-react";
+import { QrCode, Clock3, CodeXml, Binary, Braces, KeyRound, Fingerprint, Hash, Link, Globe, CalendarClock } from "lucide-react";
 
 /**
  * DevDeck Tool Registry
@@ -112,6 +112,43 @@ export const tools = [
 		tags: ["html", "entity", "encode", "decode", "escape"],
 		featured: false,
 		icon: CodeXml,
+		status: "available"
+	},
+	{
+		id: "url-parser",
+		title: "URL Parser",
+		description: "Parse and inspect the components of a URL, including the protocol, hostname, path, query parameters, and hash.",
+		href: "/tools/url-parser",
+		category: "Parsing",
+		accent: "blue",
+		tags: [
+			"url",
+			"parser",
+			"query",
+			"hostname",
+			"protocol",
+			"web",
+		],
+		featured: false,
+		icon: Globe,
+		status: "available"
+	},
+	{
+		id: "cron-parser",
+		title: "Cron Parser",
+		description: "Parse and inspect cron expressions by breaking them into their individual time fields.",
+		href: "/tools/cron-parser",
+		category: "Parsing",
+		accent: "mauve",
+		tags: [
+			"cron",
+			"parser",
+			"schedule",
+			"expression",
+			"automation",
+		],
+		featured: false,
+		icon: CalendarClock,
 		status: "available"
 	}
 ];

@@ -86,6 +86,8 @@ features/
     hash-generator/
     uuid-generator/
     html-entity-encoder/
+    url-parser/
+    cron-parser/
 
 hooks/
   useTool.js
@@ -556,6 +558,233 @@ No DOM-based decoding.
 
 ---
 
+## ✅ URL Parser (Tier 2)
+
+Route:
+
+```text
+/tools/url-parser
+````
+
+Status:
+
+Complete v1.
+
+Architecture:
+
+Validation:
+
+```text
+lib/validators/url.js
+```
+
+Transformation:
+
+```text
+lib/encoding/url.js
+```
+
+Uses:
+
+```text
+hooks/useTool.js
+```
+
+Features:
+
+* URL validation
+* URL parsing
+* structured output
+* copy support
+* clear support
+* keyboard shortcuts
+* shared UI components
+
+Output includes:
+
+* protocol
+* hostname
+* port
+* pathname
+* search parameters
+* hash
+
+Pipeline:
+
+```text
+Input
+ ↓
+validateUrl()
+ ↓
+parseUrl()
+ ↓
+formatJson()
+ ↓
+ToolOutput
+```
+
+Uses native:
+
+```js
+URL API
+```
+
+Complete for v1.
+
+---
+
+## ✅ Cron Parser (Tier 2)
+
+Route:
+
+```text
+/tools/cron-parser
+```
+
+Status:
+
+Complete v1.
+
+Architecture:
+
+Validation:
+
+```text
+lib/validators/cron.js
+```
+
+Transformation:
+
+```text
+lib/encoding/cron.js
+```
+
+Formatting:
+
+```text
+lib/formatting/json.js
+```
+
+Uses:
+
+```text
+hooks/useTool.js
+```
+
+Features:
+
+* cron expression validation
+* five-field cron parsing
+* structured output
+* human-readable field explanations
+* copy support
+* clear support
+* keyboard shortcuts
+* shared UI components
+
+Supported fields:
+
+```text
+minute
+hour
+dayOfMonth
+month
+dayOfWeek
+```
+
+Validation boundaries:
+
+```text
+minute:
+0-59
+
+hour:
+0-23
+
+dayOfMonth:
+1-31
+
+month:
+1-12
+
+dayOfWeek:
+0-7
+```
+
+Supports:
+
+* wildcard values
+* ranges
+* lists
+* step values
+
+Examples:
+
+```text
+* * * * *
+```
+
+Interpreted as:
+
+```text
+Every minute
+```
+
+Example:
+
+```text
+1 * * * 1-5
+```
+
+Produces:
+
+```json
+{
+  "expression": "1 * * * 1-5",
+  "fields": {
+    "minute": "1",
+    "hour": "*",
+    "dayOfMonth": "*",
+    "month": "*",
+    "dayOfWeek": "1-5"
+  },
+  "details": {
+    "minute": "At minute 1",
+    "hour": "Every hour",
+    "dayOfMonth": "Every day of the month",
+    "month": "Every month",
+    "dayOfWeek": "Monday through Friday"
+  }
+}
+```
+
+Important:
+
+Current v1 does not calculate:
+
+* next execution times
+* timezone-specific schedules
+* calendar previews
+
+The parser only performs:
+
+```text
+validation
+ ↓
+field extraction
+ ↓
+human interpretation
+```
+
+Future v2 possibilities:
+
+* next execution calculator
+* timezone selector
+* schedule preview
+* cron aliases
+
+---
+
 # 🧠 Validation Architecture (FINAL)
 
 ## 🟢 Tier 1
@@ -588,7 +817,8 @@ Examples:
 * JWT Decoder
 * Hash Generator
 * HTML Entity Encoder
-* URL Parser
+* URL Parser 
+* Cron Parser
 
 Rules:
 
@@ -631,6 +861,8 @@ encoding/
   hash.js
   uuid.js
   htmlEntity.js
+  url.js
+  cron.js
 
 formatting/
   json.js
@@ -642,6 +874,8 @@ validators/
   unixTime.js
   hash.js
   htmlEntity.js
+  url.js
+  cron.js
 
 schemas/
   qrCodeSchema.js
@@ -784,7 +1018,8 @@ Output
 Example:
 
 * JWT Decoder
-* future URL Parser
+* URL Parser
+* Cron Parser
 
 Pattern:
 
@@ -842,38 +1077,23 @@ Priority:
 
 Priority:
 
-## 1. URL Parser
-
-Tier:
-
-Tier 2
-
-Possible output:
-
-* protocol
-* hostname
-* pathname
-* port
-* search params
-* hash
-
----
-
-## 2. Cron Parser
-
-Tier:
-
-Tier 2
-
----
-
-## 3. More generator tools
+## 1. More generator tools
 
 Examples:
 
 * Password Generator
 * Nano ID Generator
 * ULID Generator
+
+---
+
+## 2. More parser utilities
+
+Examples:
+
+* User Agent Parser
+* Color Parser
+* SemVer Parser
 
 ---
 
@@ -932,35 +1152,53 @@ Completed tools:
 * Hash Generator
 * UUID Generator
 * HTML Entity Encoder
+* URL Parser
+* Cron Parser
 
 Recent additions:
 
-* UUID Generator:
-
-  * Tier 1
-  * uses `lib/encoding/uuid.js`
-  * uses `useTool`
-  * generator-style UI pattern
-
-* HTML Entity Encoder:
+* URL Parser:
 
   * Tier 2
   * uses:
 
-    * `lib/validators/htmlEntity.js`
-    * `lib/encoding/htmlEntity.js`
-  * follows URL Encoder converter pattern
+    * `lib/validators/url.js`
+    * `lib/encoding/url.js`
+
+  * parser-style UI pattern
+  * uses native URL API
+  * outputs structured URL components
+
+* Cron Parser:
+
+  * Tier 2
+  * uses:
+
+    * `lib/validators/cron.js`
+    * `lib/encoding/cron.js`
+
+  * parser-style UI pattern
+  * validates five-field cron expressions
+  * supports:
+    * wildcards
+    * ranges
+    * lists
+    * step values
+
+  * output includes:
+
+    * raw cron fields
+    * GMT+0 context
+    * human-readable field explanations
+
+---
+
+Recently completed:
+
+1. URL Parser (Tier 2)
+
+2. Cron Parser (Tier 2)
 
 Current focus:
 
 Continue expanding DevDeck with additional developer utilities while maintaining architecture consistency.
-
-Next recommended tool:
-
-1. URL Parser (Tier 2)
-
-Followed by:
-
-2. Cron Parser
-
-Continue using shared UI components and maintain strict separation between validation, transformation, formatting, presentation, and lifecycle logic.
