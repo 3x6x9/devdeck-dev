@@ -77,6 +77,8 @@ export default function HtmlEntityEncoder() {
 	const handleDecode = () => {
 		if (exceedsLimit()) return;
 
+		resetStatus();
+
 		const result = validateHtmlEntityInput(input);
 
 		if (!result.success) {
@@ -86,7 +88,6 @@ export default function HtmlEntityEncoder() {
 		}
 
 		try {
-			resetStatus();
 			setOutput(decodeHtmlEntities(result.value));
 		} catch (err) {
 			console.error(err);

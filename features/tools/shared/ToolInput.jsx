@@ -11,12 +11,13 @@ export default function ToolInput({
 									  placeholder,
 									  maxLength = INPUT_LIMITS.DEFAULT,
 									  extraText = false,
-									  unixTime = false
+									  unixTime = false,
+									  label = "Input"
 								  }) {
 	return (
 		<div className="space-y-2">
-			<h2 className="text-sm font-medium text-muted-foreground">
-				Input
+			<h2 id="tool-input-label" className="text-sm font-medium text-muted-foreground">
+				{label}
 			</h2>
 
 			<Textarea
@@ -27,7 +28,7 @@ export default function ToolInput({
 				onKeyDown={onKeyDown}
 				className={cn(unixTime ? "min-h-10" : "min-h-36",
 					"resize-y font-mono")}
-				aria-label="Textarea Input"
+				aria-labelledby="tool-input-label"
 			/>
 
 			<div className={

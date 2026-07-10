@@ -88,6 +88,7 @@ features/
     html-entity-encoder/
     url-parser/
     cron-parser/
+    filler-text-generator/
 
 hooks/
   useTool.js
@@ -495,6 +496,92 @@ Uses native:
 crypto.randomUUID()
 ```
 
+## ✅ Filler Text Generator (Tier 1)
+
+Route:
+
+```text
+/tools/filler-text-generator
+````
+
+Status:
+
+Complete v1.
+
+Architecture:
+
+Transformation:
+
+```text
+lib/encoding/fillerText.js
+```
+
+Uses:
+
+```text
+hooks/useTool.js
+```
+
+Features:
+
+* generate developer-themed filler text
+* words mode
+* sentences mode
+* paragraphs mode
+* adjustable generation amount
+* copy support
+* clear support
+* shared error handling
+* shared output handling
+
+Tool-specific state:
+
+```text
+type
+amount
+```
+
+UI pattern:
+
+```text
+Select type
+
+Words
+Sentences
+Paragraphs
+
+
+Select amount
+
+
+Generate
+
+Clear
+
+ToolOutput
+```
+
+Generation modes:
+
+```text
+Words:
+Generate a selected number of filler words.
+
+Sentences:
+Generate multiple developer-themed sentences.
+
+Paragraphs:
+Generate multiple placeholder paragraphs.
+```
+
+No:
+
+* validators
+* schemas
+* formatting
+
+Uses a custom developer-themed vocabulary instead of traditional Lorem Ipsum.
+
 ---
 
 ## ✅ HTML Entity Encoder (Tier 2)
@@ -625,7 +712,7 @@ ToolOutput
 
 Uses native:
 
-```js
+```text
 URL API
 ```
 
@@ -797,6 +884,7 @@ Examples:
 
 * URL Encoder
 * UUID Generator
+* Filler Text Generator
 
 Rules:
 
@@ -863,6 +951,7 @@ encoding/
   htmlEntity.js
   url.js
   cron.js
+  fillerText.js
 
 formatting/
   json.js
@@ -957,8 +1046,9 @@ Current proven patterns:
 Example:
 
 * UUID Generator
+* Filler Text Generator
 
-Pattern:
+Keep the existing pattern unchanged:
 
 ```text
 Options
@@ -1084,6 +1174,7 @@ Examples:
 * Password Generator
 * Nano ID Generator
 * ULID Generator
+* Random Data Generator
 
 ---
 
@@ -1154,6 +1245,7 @@ Completed tools:
 * HTML Entity Encoder
 * URL Parser
 * Cron Parser
+* Filler Text Generator
 
 Recent additions:
 
@@ -1193,12 +1285,26 @@ Recent additions:
 
 ---
 
-Recently completed:
-
-1. URL Parser (Tier 2)
-
-2. Cron Parser (Tier 2)
-
 Current focus:
 
 Continue expanding DevDeck with additional developer utilities while maintaining architecture consistency.
+
+Recently added:
+
+* Filler Text Generator:
+
+  * Tier 1
+  * uses:
+
+    * `lib/encoding/fillerText.js`
+
+  * generator-style UI pattern
+  * supports:
+    * words
+    * sentences
+    * paragraphs
+
+  * uses:
+    * `hooks/useTool.js`
+
+  * generates developer-themed placeholder text instead of traditional Lorem Ipsum

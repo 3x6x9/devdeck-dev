@@ -23,7 +23,6 @@ export default function ToolOutput({
 					size="sm"
 					onClick={onCopy}
 					disabled={!output}
-					aria-live="polite"
 				>
 					{copied ? (
 						<>
@@ -40,7 +39,7 @@ export default function ToolOutput({
 			</div>
 
 			<Card>
-				<CardContent className="min-h-36 whitespace-pre-wrap break-all p-4 text-sm font-mono">
+				<CardContent aria-live="polite" className="min-h-36 whitespace-pre-wrap break-all p-4 text-sm font-mono">
 					{output || (
 						<span className="text-muted-foreground">
 							{placeholder}

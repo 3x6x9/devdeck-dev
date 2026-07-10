@@ -1,4 +1,4 @@
-import { QrCode, Clock3, CodeXml, Binary, Braces, KeyRound, Fingerprint, Hash, Link, Globe, CalendarClock } from "lucide-react";
+import { QrCode, Clock3, CodeXml, Binary, Braces, KeyRound, Fingerprint, Hash, Link, Globe, CalendarClock, FileText } from "lucide-react";
 
 /**
  * DevDeck Tool Registry
@@ -149,6 +149,24 @@ export const tools = [
 		],
 		featured: false,
 		icon: CalendarClock,
+		status: "available"
+	},
+	{
+		id: "filler-text-generator",
+		title: "Filler Text Generator",
+		description: "Generate developer-themed placeholder text for mockups, prototypes, and UI testing.",
+		href: "/tools/filler-text-generator",
+		category: "Generators",
+		accent: "fuchsia",
+		tags: [
+			"placeholder",
+			"lorem ipsum",
+			"text",
+			"mock data",
+			"developer"
+		],
+		featured: false,
+		icon: FileText,
 		status: "available"
 	}
 ];
