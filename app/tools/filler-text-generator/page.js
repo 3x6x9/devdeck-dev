@@ -1,9 +1,11 @@
 import FillerTextGenerator from "@/features/tools/filler-text-generator/FillerTextGenerator";
-import { tools } from "@/data/tools";
+import { getToolById } from "`@/data/tools`";
+
+const tool = getToolById("filler-text-generator");
 
 export const metadata = {
-	title: tools.title,
-	description: tools.description
+	title: tool.title,
+	description: tool.description
 };
 
 export default function FillerTextGeneratorPage() {

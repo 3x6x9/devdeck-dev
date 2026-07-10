@@ -49,6 +49,7 @@ export default function useTool() {
 
 		} catch (err) {
 			console.error(err);
+			setCopied(false);
 			setError("Failed to copy output.");
 		}
 	};

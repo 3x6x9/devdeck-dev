@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import QRCode from "qrcode";
 import Image from "next/image";
 
@@ -20,6 +20,7 @@ export default function QrCodeGenerator() {
 	const [qr, setQr] = useState(null);
 	const [error, setError] = useState("");
 	const [loading, setLoading] = useState(false);
+	const generationId = useRef(0);
 
 	const handleKeyDown = (e) => {
 		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
@@ -34,6 +35,7 @@ export default function QrCodeGenerator() {
 
 	async function generateQR() {
 		if (loading) return;
+		const id = ++generationId.current;
 		setError("");
 		setQr(null);
 
@@ -52,12 +54,18 @@ export default function QrCodeGenerator() {
 				margin: 2
 			});
 
-			setQr(dataUrl);
+			if (id === generationId.current) {
+								setQr(dataUrl);
+							}
 		} catch (err) {
-			console.error("QR generation failed:", err);
-			setError("Failed to generate QR code.");
+			if (id === generationId.current) {
+								console.error("QR generation failed:", err);
+								setError("Failed to generate QR code.");
+							}
 		} finally {
-			setLoading(false);
+			if (id === generationId.current) {
+								setLoading(false);
+							}
 		}
 	}
 
@@ -73,9 +81,11 @@ export default function QrCodeGenerator() {
 	}
 
 	function clearAll() {
+		generationId.current += 1;
 		setInput("");
 		setQr(null);
 		setError("");
+		setLoading(false);
 	}
 
 	return (
@@ -89,9 +99,11 @@ export default function QrCodeGenerator() {
 				<ToolInput
 					value={input}
 					onChange={(value) => {
+						generationId.current += 1;
 						setInput(value);
 						setQr(null);
 						setError("");
+						setLoading(false);
 					}}
 					onKeyDown={handleKeyDown}
 					placeholder="Enter text or URL..."

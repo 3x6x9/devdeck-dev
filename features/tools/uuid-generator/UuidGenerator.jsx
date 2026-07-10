@@ -49,6 +49,7 @@ export default function UuidGenerator() {
 			setOutput(uuids.join("\n"));
 		} catch (err) {
 			console.error(err);
+			setOutput("");
 			setError("Failed to generate UUIDs.");
 		}
 	};
@@ -72,7 +73,7 @@ export default function UuidGenerator() {
 						resetFeedback();
 					}}
 				>
-					<SelectTrigger>
+					<SelectTrigger aria-label="Number of UUIDs">
 						<SelectValue />
 					</SelectTrigger>
 

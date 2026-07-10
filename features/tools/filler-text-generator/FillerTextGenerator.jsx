@@ -73,6 +73,7 @@ export default function FillerTextGenerator() {
 			setOutput(text);
 		} catch (err) {
 			console.error(err);
+			setOutput("");
 			setError("Failed to generate filler text.");
 		}
 	};
