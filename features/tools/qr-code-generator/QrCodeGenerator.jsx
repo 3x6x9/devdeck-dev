@@ -20,7 +20,6 @@ export default function QrCodeGenerator() {
 	const [qr, setQr] = useState(null);
 	const [error, setError] = useState("");
 	const [loading, setLoading] = useState(false);
-	const [requestId, setRequestId] = useState(0);
 
 	const handleKeyDown = (e) => {
 		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
@@ -37,8 +36,6 @@ export default function QrCodeGenerator() {
 		if (loading) return;
 		setError("");
 		setQr(null);
-		const id = requestId + 1;
-				setRequestId(id);
 
 		const result = qrCodeSchema.safeParse(input);
 
@@ -55,12 +52,12 @@ export default function QrCodeGenerator() {
 				margin: 2
 			});
 
-			if (id === requestId) setQr(dataUrl);
+			setQr(dataUrl);
 		} catch (err) {
 			console.error("QR generation failed:", err);
-			if (id === requestId) setError("Failed to generate QR code.");
+			setError("Failed to generate QR code.");
 		} finally {
-			if (id === requestId) setLoading(false);
+			setLoading(false);
 		}
 	}
 
