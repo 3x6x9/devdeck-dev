@@ -1,4 +1,18 @@
-import { QrCode, Clock3, CodeXml, Binary, Braces, KeyRound, Fingerprint, Hash, Link, Globe, CalendarClock, FileText } from "lucide-react";
+import {
+	QrCode,
+	Clock3,
+	CodeXml,
+	Binary,
+	Braces,
+	KeyRound,
+	Fingerprint,
+	Hash,
+	Link,
+	Globe,
+	CalendarClock,
+	FileText,
+	BadgeInfo
+} from "lucide-react";
 
 /**
  * DevDeck Tool Registry
@@ -75,7 +89,7 @@ export const tools = [
 		accent: "purple",
 		featured: false,
 		tags: ["jwt", "token", "json", "auth"],
-		icon: KeyRound,
+		icon: BadgeInfo,
 		status: "available"
 	},
 	{
@@ -127,7 +141,7 @@ export const tools = [
 			"query",
 			"hostname",
 			"protocol",
-			"web",
+			"web"
 		],
 		featured: false,
 		icon: Globe,
@@ -145,7 +159,7 @@ export const tools = [
 			"parser",
 			"schedule",
 			"expression",
-			"automation",
+			"automation"
 		],
 		featured: false,
 		icon: CalendarClock,
@@ -167,6 +181,25 @@ export const tools = [
 		],
 		featured: false,
 		icon: FileText,
+		status: "available"
+	},
+	{
+		id: "password-generator",
+		title: "Password Generator",
+		description:
+			"Generate secure, customizable passwords with configurable length and character sets.",
+		href: "/tools/password-generator",
+		category: "Generators",
+		accent: "stone",
+		tags: [
+			"password",
+			"generator",
+			"security",
+			"random",
+			"crypto"
+		],
+		featured: true,
+		icon: KeyRound,
 		status: "available"
 	}
 ];

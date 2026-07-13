@@ -14,6 +14,7 @@ const ACCENT_GLOW_CLASSES = {
 	blue: "bg-blue-400/30 dark:bg-blue-500",
 	mauve: "bg-mauve-400/30 dark:bg-mauve-500",
 	fuchsia: "bg-fuchsia-400/30 dark:bg-fuchsia-500",
+	stone: "bg-stone-400/30 dark:bg-stone-500",
 };
 
 export default function ToolCard({ tool }) {
