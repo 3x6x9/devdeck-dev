@@ -1,7 +1,7 @@
 # 📌 DevDeck Session Memory
 
 **Last Updated:**
-2026-07-09
+2026-07-14
 
 ---
 
@@ -18,6 +18,7 @@ DevDeck is evolving into a **multi-tool developer platform** built with:
 * qrcode
 * next-themes
 * next/font
+* @vercel/analytics
 
 Deployment target:
 
@@ -55,6 +56,65 @@ Current focus:
 
 ---
 
+# 🔒 Privacy & Analytics
+
+DevDeck uses **Vercel Web Analytics** for anonymous usage insights.
+
+Privacy principles:
+
+* analytics are opt-in
+* no advertising cookies
+* no user profiling
+* no personally identifiable information
+* analytics are only initialized after explicit consent
+
+Consent architecture:
+
+```text
+ConsentProvider
+        │
+        ├── AnalyticsProvider
+        └── ConsentBanner
+```
+
+Consent state is shared through React Context.
+
+Storage:
+
+```text
+localStorage
+```
+
+Storage key:
+
+```text
+devdeck-consent
+```
+
+Stored value:
+
+```json
+{
+  "analytics": true
+}
+```
+
+or
+
+```json
+{
+  "analytics": false
+}
+```
+
+Analytics are **not rendered** until consent has been granted.
+
+The consent banner displays the following privacy statement:
+
+> DevDeck uses privacy-friendly, anonymized analytics to understand which tools are used most often. No advertising cookies or personal profiles are created.
+
+---
+
 # 📁 Overall Project Structure
 
 ```text
@@ -89,13 +149,23 @@ features/
     url-parser/
     cron-parser/
     filler-text-generator/
+    password-generator/
+
+components/
+  analytics/
+    AnalyticsProvider.jsx
+    ConsentBanner.jsx
+    ConsentProvider.jsx
 
 hooks/
   useTool.js
+  useConsent.js
 
 lib/
   constants.js
+  consent.js
 
+  analysis/
   encoding/
   formatting/
   validators/
@@ -158,6 +228,7 @@ Stores:
 * tags
 * featured
 * icon
+* status
 
 All dashboard/tool discovery logic should use the registry.
 
@@ -584,6 +655,224 @@ Uses a custom developer-themed vocabulary instead of traditional Lorem Ipsum.
 
 ---
 
+## ✅ Password Generator (Tier 1)
+
+Route:
+
+```text
+/tools/password-generator
+````
+
+Status:
+
+Complete v1.
+
+Architecture:
+
+Generation:
+
+```text
+lib/encoding/password.js
+```
+
+Analysis:
+
+```text
+lib/analysis/passwordStrength.js
+```
+
+Uses:
+
+```text
+hooks/useTool.js
+```
+
+Features:
+
+* generate cryptographically secure passwords
+* adjustable password length
+* character set selection
+* lowercase characters
+* uppercase characters
+* numbers
+* symbols
+* copy support
+* clear support
+* shared error handling
+* shared output handling
+* password strength indicator
+
+Generation implementation:
+
+Uses:
+
+```js
+crypto.getRandomValues()
+```
+
+Features:
+
+* unbiased random selection
+* guarantees selected character sets are represented
+* secure shuffle
+* pure transformation function
+
+Tool-specific state:
+
+```text
+length
+lowercase
+uppercase
+numbers
+symbols
+```
+
+UI pattern:
+
+```text
+Password Length
+
+Slider
+
+Character Types
+
+☑ Lowercase
+☑ Uppercase
+☑ Numbers
+☑ Symbols
+
+
+Generate
+
+Clear
+
+Password Strength
+
+Output
+```
+
+No:
+
+* validators
+* schemas
+* formatting
+
+Reason:
+
+Password generation does not require input validation.
+
+### Password Strength Indicator
+
+Location:
+
+```text
+lib/analysis/passwordStrength.js
+```
+
+Purpose:
+
+Analyze generated passwords separately from generation logic.
+
+Architecture:
+
+```text
+Generated Password
+
+↓
+
+Password Strength Analysis
+
+↓
+
+Strength Indicator
+```
+
+Rules:
+
+Primary factor:
+
+```text
+password length
+```
+
+Secondary factor:
+
+```text
+character variety
+```
+
+Length establishes the base score.
+
+Character variety provides bonuses.
+
+Strength levels:
+
+```text
+0:
+Very Weak
+
+1:
+Weak
+
+2:
+Fair
+
+3:
+Strong
+
+4:
+Very Strong
+```
+
+Current scoring philosophy:
+
+* length is the strongest security factor
+* variety improves shorter passwords
+* variety cannot compensate for extremely short passwords
+* long passwords remain strong even with fewer character types
+
+Character variety checks:
+
+```text
+lowercase
+uppercase
+numbers
+symbols
+```
+
+Current scoring approach:
+
+```text
+baseScore = length score
+
++
+
+variety bonus
+
+=
+
+final score
+```
+
+Final score is limited:
+
+```js
+Math.min(score, 4)
+```
+
+The strength analyzer is intentionally separate from:
+
+```text
+lib/encoding/password.js
+```
+
+to maintain separation between:
+
+* generation
+* analysis
+
+---
+
 ## ✅ HTML Entity Encoder (Tier 2)
 
 Route:
@@ -942,6 +1231,7 @@ Current:
 lib/
 
 constants.js
+consent.js
 
 encoding/
   base64.js
@@ -952,6 +1242,10 @@ encoding/
   url.js
   cron.js
   fillerText.js
+  password.js
+
+analysis/
+  passwordStrength.js
 
 formatting/
   json.js
@@ -973,6 +1267,8 @@ schemas/
 ---
 
 # 🪝 Shared Hook System
+
+### useTool
 
 Location:
 
@@ -1011,6 +1307,30 @@ handleClear()
 handleCopy()
 handleKeyDown()
 ```
+
+### useConsent
+
+Location:
+
+```text
+hooks/useConsent.js
+```
+
+Purpose:
+
+Provide application-wide access to the consent state managed by `ConsentProvider`.
+
+Exposes:
+
+```js
+loaded
+consent
+
+accept()
+reject()
+```
+
+The hook is exclusively used by the analytics system and is intentionally separate from the shared tool lifecycle handled by `useTool`.
 
 ---
 
@@ -1171,7 +1491,6 @@ Priority:
 
 Examples:
 
-* Password Generator
 * Nano ID Generator
 * ULID Generator
 * Random Data Generator
@@ -1205,6 +1524,9 @@ Continue following:
 * maintain Tier architecture
 * keyboard shortcuts for action-based tools
 * do not force custom tools into generic abstractions
+* application-wide state should be managed with dedicated Context Providers when shared across unrelated features
+* browser-only APIs (e.g. localStorage) should be accessed after hydration to avoid SSR hydration mismatches
+* analytics must remain opt-in and only initialize after explicit consent
 
 ---
 
@@ -1220,6 +1542,12 @@ DevDeck is a Next.js 16 application using:
 * shadcn/ui
 * next-themes
 * Zod
+
+Additional platform features:
+
+* Vercel Web Analytics
+* ConsentProvider for privacy preferences
+* ConsentBanner using shadcn/ui
 
 Architecture:
 
@@ -1246,65 +1574,19 @@ Completed tools:
 * URL Parser
 * Cron Parser
 * Filler Text Generator
+* Password Generator
 
-Recent additions:
+Analytics architecture:
 
-* URL Parser:
-
-  * Tier 2
-  * uses:
-
-    * `lib/validators/url.js`
-    * `lib/encoding/url.js`
-
-  * parser-style UI pattern
-  * uses native URL API
-  * outputs structured URL components
-
-* Cron Parser:
-
-  * Tier 2
-  * uses:
-
-    * `lib/validators/cron.js`
-    * `lib/encoding/cron.js`
-
-  * parser-style UI pattern
-  * validates five-field cron expressions
-  * supports:
-    * wildcards
-    * ranges
-    * lists
-    * step values
-
-  * output includes:
-
-    * raw cron fields
-    * GMT+0 context
-    * human-readable field explanations
+* analytics are disabled by default
+* consent is stored in localStorage under "devdeck-consent"
+* ConsentProvider manages global consent state
+* AnalyticsProvider conditionally renders Vercel Analytics
+* ConsentBanner prompts the user for anonymous analytics consent
+* browser-only APIs are accessed after hydration to avoid SSR hydration mismatches
 
 ---
 
 Current focus:
 
 Continue expanding DevDeck with additional developer utilities while maintaining architecture consistency.
-
-Recently added:
-
-* Filler Text Generator:
-
-  * Tier 1
-  * uses:
-
-    * `lib/encoding/fillerText.js`
-
-  * generator-style UI pattern
-  * supports:
-    * words
-    * sentences
-    * paragraphs
-
-  * uses:
-    * `hooks/useTool.js`
-
-  * generates developer-themed placeholder text instead of traditional Lorem Ipsum
