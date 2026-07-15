@@ -1,6 +1,6 @@
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import ThemeProvider from "@/components/theme-provider";
+import ThemeProvider from "@/components/ThemeProvider";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -34,8 +34,8 @@ export default function RootLayout({ children }) {
 				<ThemeProvider>
 					{children}
 				</ThemeProvider>
-				<Analytics />
 				<SpeedInsights />
+				<Analytics />
 			</body>
 		</html>
 	);

@@ -1,6 +1,6 @@
 import { tools, getFeaturedTools } from "@/data/tools";
 import ToolCard from "@/features/dashboard/ToolCard";
-import ThemeToggle from "@/components/theme-toggle";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function HomePage() {
   const featuredTools = getFeaturedTools();
