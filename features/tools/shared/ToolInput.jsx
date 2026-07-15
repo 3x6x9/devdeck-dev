@@ -16,7 +16,7 @@ export default function ToolInput({
 								  }) {
 	return (
 		<div className="space-y-2">
-			<label htmlFor="tool-input-textarea" className="text-sm font-medium text-muted-foreground">
+			<label htmlFor="tool-input-textarea" className="text-sm font-medium text-muted-foreground flex mb-2.5">
 				{label}
 			</label>
 
