@@ -101,7 +101,7 @@ export default function FillerTextGenerator() {
 					value={type}
 					onValueChange={handleTypeChange}
 				>
-					<SelectTrigger>
+					<SelectTrigger aria-label="Text type">
 						<SelectValue />
 					</SelectTrigger>
 
@@ -124,7 +124,7 @@ export default function FillerTextGenerator() {
 						resetFeedback();
 					}}
 				>
-					<SelectTrigger>
+					<SelectTrigger aria-label="Amount">
 						<SelectValue />
 					</SelectTrigger>
 

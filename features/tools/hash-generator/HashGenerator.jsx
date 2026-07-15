@@ -91,7 +91,7 @@ export default function HashGenerator() {
 						resetFeedback();
 					}}
 				>
-					<SelectTrigger>
+					<SelectTrigger aria-label="Algorithm">
 						<SelectValue />
 					</SelectTrigger>
 

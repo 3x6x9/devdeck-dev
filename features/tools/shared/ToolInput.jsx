@@ -11,24 +11,23 @@ export default function ToolInput({
 									  placeholder,
 									  maxLength = INPUT_LIMITS.DEFAULT,
 									  extraText = false,
-									  unixTime = false,
+									  compact = false,
 									  label = "Input"
 								  }) {
 	return (
 		<div className="space-y-2">
-			<h2 id="tool-input-label" className="text-sm font-medium text-muted-foreground">
+			<label htmlFor="tool-input-textarea" className="text-sm font-medium text-muted-foreground">
 				{label}
-			</h2>
+			</label>
 
 			<Textarea
+				id="tool-input-textarea"
 				value={value}
 				placeholder={placeholder}
 				maxLength={maxLength}
 				onChange={(e) => onChange(e.target.value)}
 				onKeyDown={onKeyDown}
-				className={cn(unixTime ? "min-h-10" : "min-h-36",
-					"resize-y font-mono")}
-				aria-labelledby="tool-input-label"
+				className={cn(compact ? "min-h-10" : "min-h-36", "resize-y font-mono")}
 			/>
 
 			<div className={

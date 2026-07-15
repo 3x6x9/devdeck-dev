@@ -3,6 +3,6 @@
     "paths": {
       "@/*": ["./*"]
     },
-    "jsx": "react"
+    "jsx": "preserve"
   }
 }

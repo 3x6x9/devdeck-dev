@@ -74,7 +74,7 @@ export default function UnixTimeConverter() {
 					onKeyDown={handleKeyDown}
 					placeholder="Enter Unix timestamp (e.g. 1700000000)"
 					maxLength={INPUT_LIMITS.UNIX_TIME}
-					unixTime={true}
+					compact={true}
 				/>
 
 				<ToolError error={error} />
