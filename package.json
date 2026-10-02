@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "outdated": "npm outdated",
+    "update": "npm update"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
