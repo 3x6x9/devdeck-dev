@@ -100,7 +100,7 @@ export const tools = [
 		category: "Encoding",
 		accent: "yellow",
 		tags: ["hash", "sha", "crypto", "security"],
-		featured: true,
+		featured: false,
 		icon: Hash,
 		status: "available"
 	},
