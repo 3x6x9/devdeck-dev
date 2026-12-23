@@ -22,7 +22,7 @@ export const tools = [
 	{
 		id: "qr-code-generator",
 		title: "QR Code Generator",
-		description: "Generate QR codes instantly from text or URLs.",
+		description: "Generate QR codes from text, URLs, or Wi-Fi credentials.",
 		href: "/tools/qr-code-generator",
 		status: "available", // available | coming-soon | planned
 		category: "Encoding",
