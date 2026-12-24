@@ -1,6 +1,8 @@
 import { tools, getFeaturedTools } from "@/data/tools";
 import ToolCard from "@/features/dashboard/ToolCard";
 import ThemeToggle from "@/components/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { SiGithub } from "@icons-pack/react-simple-icons";
 
 export default function HomePage() {
   const featuredTools = getFeaturedTools();
@@ -14,7 +16,20 @@ export default function HomePage() {
               <h1 className="text-5xl font-semibold tracking-tight">
                 DevDeck
               </h1>
-              <ThemeToggle />
+              <div className="flex items-center gap-2">
+                <Button variant="outline" size="icon">
+                  <a
+                    href="https://github.com/3x6x9/devdeck-dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View DevDeck on GitHub"
+                    title="View DevDeck on GitHub"
+                  >
+                    <SiGithub size={20} aria-hidden="true" />
+                  </a>
+                </Button>
+                <ThemeToggle />
+              </div>
             </div>
 
             <p className="mt-2 text-muted-foreground">
